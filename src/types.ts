@@ -1,4 +1,4 @@
-export type Page = "overview" | "hud" | "cosmetics" | "profiles" | "settings";
+export type Page = "overview" | "crosshair" | "hud" | "cosmetics" | "profiles" | "settings";
 
 export interface Preferences {
   accent: "purple" | "violet" | "blue";
