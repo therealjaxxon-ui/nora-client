@@ -1,21 +1,33 @@
 # NORA CLIENT
 
-NORA CLIENT is an independent Tauri 2 desktop application foundation for Windows and Linux.
+[![CI](https://github.com/therealjaxxon-ui/nora-client/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/therealjaxxon-ui/nora-client/actions/workflows/ci.yml)
 
-## Current scope (0.1.0)
+NORA CLIENT is an independent Tauri 2 desktop companion foundation for Windows and Linux.
+
+## Current scope
 
 - Premium dark-purple desktop UI
-- Overview, HUD Studio, Cosmetics, Profiles and Settings screens
+- Overview, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings screens
 - Local settings persistence using the Tauri Store plugin
-- Local-only cosmetic concept preview
-- HUD layout mockup with adjustable sample element positions
+- Crosshair Studio: live preview, styles, colour, size, thickness, gap, opacity, outline and saved local presets
+- HUD layout concept preview
+- Local-only cosmetics concept preview
 - No Bloxd integration
+
+## Project tracking
+
+- [Roadmap](ROADMAP.md)
+- [Open issues and planned work](https://github.com/therealjaxxon-ui/nora-client/issues)
+- [Pull requests and code review](https://github.com/therealjaxxon-ui/nora-client/pulls)
+- [Automated CI checks](https://github.com/therealjaxxon-ui/nora-client/actions)
+
+All changes should be made on focused branches and submitted as pull requests. The GitHub Actions workflow checks the frontend production build and Rust/Tauri compilation.
 
 ## Important integration boundary
 
-This build does not open, embed, inspect, modify, inject into, automate, or communicate with Bloxd.io. It does not load game assets or intercept game traffic. Game integration must remain disabled unless and until written authorization is obtained and the permitted technical approach is documented.
+NORA is a standalone companion. It does not inject into, modify, automate, intercept, or communicate with Bloxd.io. It does not collect Bloxd credentials. Game integration remains disabled unless written authorization is obtained and a permitted technical approach is documented.
 
-The HUD Studio is a standalone visual mockup. Cosmetics are local placeholder previews, not Bloxd skins and are not uploaded or shared.
+Crosshair Studio currently saves a local preview configuration; it does not change the crosshair inside Bloxd. HUD Studio is a standalone layout concept; it does not create an in-game overlay. Cosmetics are local previews, not Bloxd skins, and are not uploaded or shared.
 
 ## Requirements
 
@@ -62,7 +74,7 @@ See https://v2.tauri.app/start/prerequisites/ for current platform-specific requ
 From the project root:
 
 ```bash
-npm install
+npm ci
 npm run tauri dev
 ```
 
@@ -85,12 +97,7 @@ Build Windows installers on Windows and Linux packages on Linux (or use a proper
 ```text
 src/                 React UI and local application logic
 src-tauri/           Rust/Tauri desktop shell and capabilities
+.github/             CI workflow and issue templates
+ROADMAP.md           Project milestones
+CONTRIBUTING.md      Development and pull request guidance
 ```
-
-## Next engineering milestones
-
-1. Add automated tests and error reporting.
-2. Persist profile records and cosmetic editor state.
-3. Add local skin-image import with safe file handling.
-4. Add HUD editor snapping, drag handles, and export/import.
-5. Document and review any written Bloxd authorization before implementing integration.
