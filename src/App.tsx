@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Shell } from "./components/Shell";
 import { Overview } from "./pages/Overview";
+import { CrosshairStudio } from "./pages/CrosshairStudio";
 import { Settings } from "./pages/Settings";
 import { HUDStudio } from "./pages/HUDStudio";
 import { Cosmetics } from "./pages/Cosmetics";
@@ -32,6 +33,7 @@ export default function App() {
 
   return <Shell page={page} setPage={setPage}>
     {page === "overview" && <Overview onNavigate={setPage}/>}
+    {page === "crosshair" && <CrosshairStudio/>}
     {page === "hud" && <HUDStudio/>}
     {page === "cosmetics" && <Cosmetics/>}
     {page === "profiles" && <Profiles/>}
