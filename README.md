@@ -1,18 +1,29 @@
 # NORA CLIENT
 
-[![CI](https://github.com/therealjaxxon-ui/nora-client/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/therealjaxxon-ui/nora-client/actions/workflows/ci.yml)
+NORA CLIENT is an independent Tauri 2 desktop bloxd.io client foundation for Windows and Linux.
 
-NORA CLIENT is an independent Tauri 2 desktop companion foundation for Windows and Linux.
-
-## Current scope
+## Current scope (0.1.2)
 
 - Premium dark-purple desktop UI
+- Main menu dashboard with quick navigation, tool statuses and project progress
 - Overview, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings screens
 - Local settings persistence using the Tauri Store plugin
-- Crosshair Studio: live preview, styles, colour, size, thickness, gap, opacity, outline and saved local presets
-- HUD layout concept preview
-- Local-only cosmetics concept preview
+- Crosshair Studio with live local preview, styles, colour, size, thickness, gap, opacity, outline and saved presets
+- Local-only cosmetic concept preview
+- HUD layout mockup with adjustable sample element positions
 - No Bloxd integration
+
+## Updates
+
+- **0.1.0** - Initial desktop foundation: dark-purple UI, Overview, HUD Studio, Cosmetics, Profiles and Settings screens, local settings persistence, and local-only previews.
+- **0.1.1** - Added Crosshair Studio with configurable local previews and saved presets.
+- **0.1.2** - Added the first main menu dashboard draft with quick navigation, tool-status labels and a project-progress snapshot.
+
+## Important integration boundary
+
+NORA CLIENT is a standalone desktop application. It does not inject into, modify, automate, intercept, or communicate with Bloxd.io. It does not collect Bloxd credentials. Game integration remains disabled unless written authorization is obtained and a permitted technical approach is documented.
+
+Crosshair Studio saves a local preview configuration; it does not change the crosshair inside Bloxd. HUD Studio is a standalone layout mockup; it does not create an in-game overlay. Cosmetics are local previews, not Bloxd skins, and are not uploaded or shared.
 
 ## Project tracking
 
@@ -21,13 +32,7 @@ NORA CLIENT is an independent Tauri 2 desktop companion foundation for Windows a
 - [Pull requests and code review](https://github.com/therealjaxxon-ui/nora-client/pulls)
 - [Automated CI checks](https://github.com/therealjaxxon-ui/nora-client/actions)
 
-All changes should be made on focused branches and submitted as pull requests. The GitHub Actions workflow checks the frontend production build and Rust/Tauri compilation.
-
-## Important integration boundary
-
-NORA is a standalone companion. It does not inject into, modify, automate, intercept, or communicate with Bloxd.io. It does not collect Bloxd credentials. Game integration remains disabled unless written authorization is obtained and a permitted technical approach is documented.
-
-Crosshair Studio currently saves a local preview configuration; it does not change the crosshair inside Bloxd. HUD Studio is a standalone layout concept; it does not create an in-game overlay. Cosmetics are local previews, not Bloxd skins, and are not uploaded or shared.
+Every user-visible feature update should be recorded in **Current scope** and added as a new version entry under **Updates**. Keep the version sequence increasing for each feature update, including small additions. Do not count documentation-only edits, typo fixes or internal maintenance as feature versions unless they change the user-facing product.
 
 ## Requirements
 
