@@ -36,7 +36,7 @@ export default function App() {
     {page === "crosshair" && <CrosshairStudio/>}
     {page === "hud" && <HUDStudio/>}
     {page === "cosmetics" && <Cosmetics/>}
-    {page === "profiles" && <Profiles/>}
+    {page === "profiles" && <Profiles preferences={preferences} updatePreferences={setPreferences}/>}
     {page === "settings" && <Settings preferences={preferences} update={setPreferences}/>}
   </Shell>;
 }
