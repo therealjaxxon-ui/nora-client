@@ -6,9 +6,10 @@ NORA CLIENT is an independent Tauri 2 desktop companion foundation for Windows a
 
 ## Current scope
 
-- Premium dark-purple desktop UI
-- Overview, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings screens
+- Premium dark-purple desktop UI with a dedicated main menu dashboard
+- Main menu dashboard, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings screens
 - Local settings persistence using the Tauri Store plugin
+- Main menu: quick navigation, honest tool-status labels, milestone snapshot and integration status
 - Crosshair Studio: live preview, styles, colour, size, thickness, gap, opacity, outline and saved local presets
 - HUD layout concept preview
 - Local-only cosmetics concept preview
