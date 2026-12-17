@@ -9,17 +9,18 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [x] Implement first Crosshair Studio build
 - [x] Pass automated frontend build
 - [x] Pass Rust/Tauri compile check on the Crosshair Studio PR head
-- [ ] Review Crosshair Studio persistence and interaction behavior
-- [ ] Merge the Crosshair Studio pull request after review
-- [x] Build the NORA main menu dashboard (implementation branch: `feature/main-menu`)
-- [ ] Pass main-menu branch CI and review the pull request
+- [x] Review and merge Crosshair Studio
+- [x] Replace hard-coded profile examples with persistent local profile management
+- [x] Build and merge the NORA main menu dashboard
+- [ ] Run a clean CI check on the latest `main` commit
 
 ## Next milestones
 
 ### 0.3 — Profiles and persistence
-- Persist profiles instead of using hard-coded examples
-- Create, rename, duplicate and delete profiles
-- Import/export profile backups with validation
+- [x] Persist profiles instead of using hard-coded examples
+- [x] Create, rename, duplicate and delete profiles
+- [x] Apply, update and reset profiles
+- [ ] Import/export profile backups with validation
 
 ### 0.4 — Functional HUD editor
 - Draggable HUD elements
