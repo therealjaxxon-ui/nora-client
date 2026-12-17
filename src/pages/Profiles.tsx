@@ -1,14 +1,166 @@
-import { Check, CirclePlus, SlidersHorizontal, UserRound } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Copy, Plus, Save, Trash2, UserRound, Check, RotateCcw } from "lucide-react";
+import { createProfile, readProfiles, writeProfiles, type LocalProfile } from "../lib/profiles";
+import { defaultPreferences, type Preferences } from "../types";
 
-export function Profiles() {
-  const [active, setActive] = useState("Default");
-  const profiles = ["Default", "Bedwars concept", "Survival concept"];
-  return <div className="page-stack">
-    <div className="page-heading"><div className="eyebrow">YOUR CONFIGURATIONS</div><h1>Profiles</h1><p>Organize your preferred NORA settings into separate presets.</p></div>
-    <section className="settings-panel"><div className="panel-heading"><div className="panel-icon"><UserRound size={18}/></div><div><h3>Local profiles</h3><p>Prototype selection only. Profile persistence is coming next.</p></div></div>
-      <div className="profile-list">{profiles.map((p, i) => <button key={p} className={`profile-row ${active === p ? "selected" : ""}`} onClick={() => setActive(p)}><div className="profile-symbol">{i === 0 ? <SlidersHorizontal size={17}/> : <UserRound size={17}/>}</div><div className="profile-info"><strong>{p}</strong><small>{i === 0 ? "General preferences" : "Example preset"}</small></div>{active === p && <span className="profile-active"><Check size={14}/> ACTIVE</span>}</button>)}</div>
+type ProfileData = { profiles: LocalProfile[]; activeProfileId: string };
+
+export function Profiles({ preferences, updatePreferences }: { preferences: Preferences; updatePreferences: (next: Preferences) => void }) {
+  const [data, setData] = useState<ProfileData>({ profiles: [], activeProfileId: "" });
+  const [loaded, setLoaded] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [renameValue, setRenameValue] = useState("");
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    readProfiles(preferences).then(saved => {
+      setData(saved);
+      setLoaded(true);
+    }).catch(() => {
+      setError("NORA could not read local profiles. Check that local storage is available.");
+    });
+  }, []);
+
+  useEffect(() => {
+    if (loaded) {
+      const active = data.profiles.find(profile => profile.id === data.activeProfileId);
+      if (active) setRenameValue(active.name);
+      writeProfiles(data).catch(() => setError("Could not save profile changes to this device."));
+    }
+  }, [data, loaded]);
+
+  const activeProfile = useMemo(
+    () => data.profiles.find(profile => profile.id === data.activeProfileId),
+    [data]
+  );
+
+  const activate = (profile: LocalProfile) => {
+    setData(old => ({ ...old, activeProfileId: profile.id }));
+    updatePreferences({ ...defaultPreferences, ...profile.preferences });
+    setNotice(`Applied “${profile.name}” settings.`);
+    setError("");
+  };
+
+  const addProfile = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const name = newName.trim();
+    if (!name) return;
+    if (data.profiles.some(profile => profile.name.toLowerCase() === name.toLowerCase())) {
+      setError("A profile with that name already exists.");
+      return;
+    }
+    const profile = createProfile(name, preferences);
+    setData(old => ({ profiles: [...old.profiles, profile], activeProfileId: profile.id }));
+    setNewName("");
+    setError("");
+    setNotice(`Created “${name}”.`);
+  };
+
+  const renameProfile = () => {
+    if (!activeProfile) return;
+    const name = renameValue.trim();
+    if (!name) {
+      setError("Profile names cannot be empty.");
+      return;
+    }
+    if (data.profiles.some(profile => profile.id !== activeProfile.id && profile.name.toLowerCase() === name.toLowerCase())) {
+      setError("A profile with that name already exists.");
+      return;
+    }
+    setData(old => ({
+      ...old,
+      profiles: old.profiles.map(profile => profile.id === activeProfile.id
+        ? { ...profile, name, updatedAt: new Date().toISOString() }
+        : profile)
+    }));
+    setError("");
+    setNotice("Profile renamed.");
+  };
+
+  const saveCurrent = () => {
+    if (!activeProfile) return;
+    setData(old => ({
+      ...old,
+      profiles: old.profiles.map(profile => profile.id === activeProfile.id
+        ? { ...profile, preferences: { ...preferences }, updatedAt: new Date().toISOString() }
+        : profile)
+    }));
+    setNotice(`Saved current settings to “${activeProfile.name}”.`);
+    setError("");
+  };
+
+  const duplicateProfile = () => {
+    if (!activeProfile) return;
+    const base = `${activeProfile.name} copy`;
+    let name = base;
+    let suffix = 2;
+    while (data.profiles.some(profile => profile.name.toLowerCase() === name.toLowerCase())) {
+      name = `${base} ${suffix++}`;
+    }
+    const duplicate = createProfile(name, activeProfile.preferences, activeProfile.description);
+    setData(old => ({ profiles: [...old.profiles, duplicate], activeProfileId: duplicate.id }));
+    updatePreferences({ ...duplicate.preferences });
+    setRenameValue(name);
+    setNotice(`Duplicated as “${name}”.`);
+    setError("");
+  };
+
+  const deleteProfile = () => {
+    if (!activeProfile || data.profiles.length <= 1) return;
+    const remaining = data.profiles.filter(profile => profile.id !== activeProfile.id);
+    const next = remaining[0];
+    setData({ profiles: remaining, activeProfileId: next.id });
+    updatePreferences({ ...next.preferences });
+    setRenameValue(next.name);
+    setNotice(`Deleted “${activeProfile.name}”.`);
+    setError("");
+  };
+
+  if (!loaded && !error) return <div className="page-stack"><div className="page-heading"><div className="eyebrow">YOUR CONFIGURATIONS</div><h1>Profiles</h1><p>Loading local profiles…</p></div></div>;
+
+  return <div className="page-stack profiles-page">
+    <div className="page-heading"><div className="eyebrow">YOUR CONFIGURATIONS</div><h1>Profiles</h1><p>Save different NORA appearance and experience settings on this device.</p></div>
+
+    <section className="settings-panel">
+      <div className="panel-heading"><div className="panel-icon"><UserRound size={18}/></div><div><h3>Local profiles</h3><p>{data.profiles.length} saved profile{data.profiles.length === 1 ? "" : "s"} · stored on this device</p></div><span className="profiles-local-tag">LOCAL ONLY</span></div>
+      <div className="profile-list">
+        {data.profiles.map(profile => <button key={profile.id} className={`profile-row ${data.activeProfileId === profile.id ? "selected" : ""}`} onClick={() => activate(profile)}>
+          <div className="profile-symbol"><UserRound size={17}/></div>
+          <div className="profile-info"><strong>{profile.name}</strong><small>{profile.description}</small></div>
+          {data.activeProfileId === profile.id && <span className="profile-active"><Check size={14}/> ACTIVE</span>}
+        </button>)}
+      </div>
     </section>
-    <div className="notice-card"><CirclePlus size={18}/><div><strong>Profile management is a foundation feature.</strong><p>Creating, deleting, importing and exporting profiles will be added in a later build.</p></div></div>
+
+    <div className="profiles-columns">
+      <section className="settings-panel">
+        <div className="panel-heading"><div className="panel-icon"><Plus size={18}/></div><div><h3>Create a profile</h3><p>Start a new profile using your current settings.</p></div></div>
+        <form className="profile-create-form" onSubmit={addProfile}>
+          <label className="field-label" htmlFor="new-profile-name">PROFILE NAME</label>
+          <input id="new-profile-name" className="text-input" value={newName} maxLength={32} onChange={event => setNewName(event.target.value)} placeholder="e.g. Competitive, Casual…" />
+          <button className="button button-primary" type="submit" disabled={!newName.trim()}><Plus size={14}/> Create profile</button>
+        </form>
+      </section>
+
+      <section className="settings-panel">
+        <div className="panel-heading"><div className="panel-icon"><Save size={18}/></div><div><h3>Manage active profile</h3><p>{activeProfile ? `Editing “${activeProfile.name}”.` : "Choose a profile to manage."}</p></div></div>
+        {activeProfile && <div className="profile-management">
+          <label className="field-label" htmlFor="rename-profile">PROFILE NAME</label>
+          <div className="profile-rename-row"><input id="rename-profile" className="text-input" value={renameValue} maxLength={32} onChange={event => setRenameValue(event.target.value)}/><button className="button crosshair-secondary" onClick={renameProfile} disabled={!renameValue.trim()}>Rename</button></div>
+          <p className="profile-help">Profiles store your accent colour, compact mode, animations and welcome-panel preference.</p>
+          <div className="profile-action-row">
+            <button className="button button-primary" onClick={saveCurrent}><Save size={14}/> Save current settings</button>
+            <button className="button crosshair-secondary" onClick={duplicateProfile}><Copy size={14}/> Duplicate</button>
+            <button className="button crosshair-secondary" onClick={() => activate({ ...activeProfile, preferences: defaultPreferences })}><RotateCcw size={14}/> Reset profile</button>
+            <button className="button profile-delete" onClick={deleteProfile} disabled={data.profiles.length <= 1}><Trash2 size={14}/> Delete</button>
+          </div>
+          {data.profiles.length <= 1 && <p className="profile-help">Create another profile before deleting the only remaining one.</p>}
+        </div>}
+      </section>
+    </div>
+
+    {(notice || error) && <div className={`profile-feedback ${error ? "error" : ""}`} role="status">{error || notice}</div>}
+    <div className="integrity-card"><div className="integrity-icon"><UserRound size={19}/></div><div className="integrity-copy"><strong>Local profile manager</strong><p>Profiles save NORA's local preferences only. They do not change Bloxd settings or game data.</p></div><div className="integrity-status">OFFLINE</div></div>
   </div>;
 }
