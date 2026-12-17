@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 import {
-  ChevronDown, CircleHelp, Gamepad2, LayoutDashboard, Palette, Settings2, ShieldCheck, UserRound
+  ChevronDown, CircleHelp, Crosshair, Gamepad2, LayoutDashboard, Palette, Settings2, ShieldCheck, UserRound
 } from "lucide-react";
 import type { Page } from "../types";
 
 const navItems: { id: Page; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "crosshair", label: "Crosshair Studio", icon: Crosshair },
   { id: "hud", label: "HUD Studio", icon: Gamepad2 },
   { id: "cosmetics", label: "Cosmetics", icon: Palette },
-  { id: "profiles", label: "Profiles", icon: Compass }
+  { id: "profiles", label: "Profiles", icon: UserRound }
 ];
 
 export function Shell({

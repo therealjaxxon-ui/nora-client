@@ -1,6 +1,7 @@
-import { ArrowUpRight, ChevronRight, Gamepad2, Palette, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, CircleGauge, Crosshair, Gamepad2, Palette, ShieldCheck, Sparkles } from "lucide-react";
+import type { Page } from "../types";
 
-export function Overview({ onNavigate }: { onNavigate: (page: "hud" | "cosmetics" | "profiles" | "settings") => void }) {
+export function Overview({ onNavigate }: { onNavigate: (page: Page) => void }) {
   return <div className="page-stack">
     <section className="welcome-row">
       <div><div className="eyebrow"><Sparkles size={13}/> YOUR SPACE, YOUR RULES</div><h1>Make it <span>yours.</span></h1><p className="lead">A cleaner, more personal way to organize your Bloxd experience.</p></div>
@@ -18,6 +19,7 @@ export function Overview({ onNavigate }: { onNavigate: (page: "hud" | "cosmetics
     </section>
     <div className="section-heading"><div><div className="eyebrow">GET STARTED</div><h2>Make NORA yours</h2></div><span className="section-note">FOUNDATION BUILD</span></div>
     <div className="feature-grid">
+      <button className="feature-card" onClick={() => onNavigate("crosshair")}><div className="feature-icon lavender"><Crosshair size={20}/></div><div className="feature-title">Crosshair Studio <ChevronRight size={16}/></div><p>Design, preview and save custom crosshair presets.</p><span className="feature-tag">WORKING · LOCAL</span></button>
       <button className="feature-card" onClick={() => onNavigate("hud")}><div className="feature-icon lavender"><Gamepad2 size={20}/></div><div className="feature-title">HUD Studio <ChevronRight size={16}/></div><p>Explore a visual HUD layout and preview.</p><span className="feature-tag">DESIGN PREVIEW</span></button>
       <button className="feature-card" onClick={() => onNavigate("cosmetics")}><div className="feature-icon pink"><Palette size={20}/></div><div className="feature-title">Cosmetics <ChevronRight size={16}/></div><p>Preview local skin artwork and appearance ideas.</p><span className="feature-tag">LOCAL ONLY</span></button>
       <button className="feature-card" onClick={() => onNavigate("profiles")}><div className="feature-icon blue"><CircleGauge size={20}/></div><div className="feature-title">Profiles <ChevronRight size={16}/></div><p>Keep separate preference presets organized.</p><span className="feature-tag">COMING NEXT</span></button>
