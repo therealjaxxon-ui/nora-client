@@ -2,7 +2,6 @@ import {
   Activity,
   ArrowRight,
   ArrowUpRight,
-  Check,
   CircleCheck,
   Clock3,
   Crosshair,
