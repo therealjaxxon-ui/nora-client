@@ -49,8 +49,8 @@ const tools: MenuCard[] = [
     id: "profiles",
     title: "Profiles",
     description: "A home for separate setups and saved preferences.",
-    status: "In development",
-    statusKind: "planned",
+    status: "Early preview",
+    statusKind: "preview",
     icon: UserRound,
     iconTone: "menu-icon-green"
   },
@@ -121,8 +121,7 @@ export function Overview({ onNavigate }: { onNavigate: (page: Page) => void }) {
             <div><h3>Project status</h3><p>The foundation is taking shape.</p></div>
           </div>
           <div className="menu-progress-line">
-            <div><span>Foundation milestone</span><strong>In progress</strong></div>
-            <div className="menu-progress-track"><span /></div>
+            <div><span>Current milestone</span><strong>IN PROGRESS</strong></div>
           </div>
           <div className="menu-progress-items">
             <div><CircleCheck size={15} /><span>Desktop shell and navigation</span><b>DONE</b></div>
