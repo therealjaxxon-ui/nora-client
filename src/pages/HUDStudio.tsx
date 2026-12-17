@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { load } from "@tauri-apps/plugin-store";
 import { Eye, EyeOff, Grip, Info, MousePointer2, RotateCcw, Save } from "lucide-react";
 
@@ -58,7 +58,7 @@ export function HUDStudio() {
 
   const move = (axis: "x" | "y", value: number) => setItems(old => old.map(item => item.id === selected ? { ...item, [axis]: clamp(value) } : item));
   const toggle = (id: string) => setItems(old => old.map(item => item.id === id ? { ...item, visible: !item.visible } : item));
-  const updateFromPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+  const updateFromPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!draggingId.current || !canvasRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
     const x = clamp(((event.clientX - rect.left) / rect.width) * 100);
