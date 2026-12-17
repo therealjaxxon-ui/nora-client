@@ -6,11 +6,13 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 
 - [x] Establish Tauri 2 + React + TypeScript application shell
 - [x] Create initial navigation and settings persistence
-- [x] Implement first Crosshair Studio draft
-- [ ] Pass automated frontend build
-- [ ] Pass Rust/Tauri compile check
+- [x] Implement first Crosshair Studio build
+- [x] Pass automated frontend build
+- [x] Pass Rust/Tauri compile check on the Crosshair Studio PR head
 - [ ] Review Crosshair Studio persistence and interaction behavior
-- [ ] Merge the Crosshair Studio pull request after checks pass
+- [ ] Merge the Crosshair Studio pull request after review
+- [x] Build the NORA main menu dashboard (implementation branch: `feature/main-menu`)
+- [ ] Pass main-menu branch CI and review the pull request
 
 ## Next milestones
 
