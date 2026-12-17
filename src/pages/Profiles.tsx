@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Copy, Plus, Save, Trash2, UserRound, Check, RotateCcw } from "lucide-react";
 import { createProfile, readProfiles, writeProfiles, type LocalProfile } from "../lib/profiles";
 import { defaultPreferences, type Preferences } from "../types";
+import "./Profiles.css";
 
 type ProfileData = { profiles: LocalProfile[]; activeProfileId: string };
 
@@ -152,7 +153,7 @@ export function Profiles({ preferences, updatePreferences }: { preferences: Pref
           <div className="profile-action-row">
             <button className="button button-primary" onClick={saveCurrent}><Save size={14}/> Save current settings</button>
             <button className="button crosshair-secondary" onClick={duplicateProfile}><Copy size={14}/> Duplicate</button>
-            <button className="button crosshair-secondary" onClick={() => activate({ ...activeProfile, preferences: defaultPreferences })}><RotateCcw size={14}/> Reset profile</button>
+            <button className="button crosshair-secondary" onClick={() => { const reset = { ...activeProfile, preferences: { ...defaultPreferences }, updatedAt: new Date().toISOString() }; setData(old => ({ ...old, profiles: old.profiles.map(profile => profile.id === reset.id ? reset : profile) })); updatePreferences({ ...defaultPreferences }); setNotice("Profile reset to NORA defaults."); }}><RotateCcw size={14}/> Reset profile</button>
             <button className="button profile-delete" onClick={deleteProfile} disabled={data.profiles.length <= 1}><Trash2 size={14}/> Delete</button>
           </div>
           {data.profiles.length <= 1 && <p className="profile-help">Create another profile before deleting the only remaining one.</p>}
