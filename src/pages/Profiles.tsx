@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Copy, Plus, Save, Trash2, UserRound, Check, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Copy, Plus, Save, Trash2, UserRound, Check, RotateCcw, Download, Upload } from "lucide-react";
 import { createProfile, readProfiles, writeProfiles, type LocalProfile } from "../lib/profiles";
 import { defaultPreferences, type Preferences } from "../types";
 import "./Profiles.css";
@@ -13,6 +13,7 @@ export function Profiles({ preferences, updatePreferences }: { preferences: Pref
   const [renameValue, setRenameValue] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const importInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     readProfiles(preferences).then(saved => {
@@ -105,6 +106,60 @@ export function Profiles({ preferences, updatePreferences }: { preferences: Pref
     setRenameValue(name);
     setNotice(`Duplicated as “${name}”.`);
     setError("");
+  };
+
+  const exportProfiles = () => {
+    const payload = { format: "nora-profiles", version: 1, exportedAt: new Date().toISOString(), profiles: data.profiles };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "nora-profiles.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    setNotice(`Exported ${data.profiles.length} profile(s).`);
+    setError("");
+  };
+
+  const importProfiles = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error("Profile file is larger than 1 MB.");
+      const parsed: unknown = JSON.parse(await file.text());
+      const candidates = Array.isArray(parsed)
+        ? parsed
+        : parsed && typeof parsed === "object" && "profiles" in parsed && Array.isArray((parsed as { profiles: unknown }).profiles)
+          ? (parsed as { profiles: unknown[] }).profiles
+          : null;
+      if (!candidates || candidates.length === 0) throw new Error("This file does not contain any NORA profiles.");
+      const imported: LocalProfile[] = [];
+      for (const candidate of candidates) {
+        if (!candidate || typeof candidate !== "object") continue;
+        const item = candidate as Partial<LocalProfile>;
+        if (typeof item.name !== "string" || !item.preferences || typeof item.preferences !== "object") continue;
+        const base = item.name.trim().slice(0, 32) || "Imported profile";
+        let name = base;
+        let suffix = 2;
+        while ([...data.profiles, ...imported].some(profile => profile.name.toLowerCase() === name.toLowerCase())) {
+          name = `${base.slice(0, 26)} (${suffix++})`;
+        }
+        const safePreferences = { ...defaultPreferences, ...item.preferences };
+        if (!["purple", "violet", "blue"].includes(safePreferences.accent)) safePreferences.accent = defaultPreferences.accent;
+        safePreferences.compactMode = Boolean(safePreferences.compactMode);
+        safePreferences.animations = Boolean(safePreferences.animations);
+        safePreferences.showWelcome = Boolean(safePreferences.showWelcome);
+        imported.push(createProfile(name, safePreferences, typeof item.description === "string" ? item.description : "Imported profile"));
+      }
+      if (imported.length === 0) throw new Error("No valid profiles were found in that file.");
+      setData(old => ({ ...old, profiles: [...old.profiles, ...imported] }));
+      setNotice(`Imported ${imported.length} profile(s).`);
+      setError("");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not import this profile file.");
+    } finally {
+      event.target.value = "";
+    }
   };
 
   const deleteProfile = () => {
