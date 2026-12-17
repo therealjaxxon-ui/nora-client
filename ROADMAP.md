@@ -20,7 +20,7 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [x] Persist profiles instead of using hard-coded examples
 - [x] Create, rename, duplicate and delete profiles
 - [x] Apply, update and reset profiles
-- [ ] Import/export profile backups with validation
+- [x] Import/export profile backups with validation (JSON, 1 MB limit)
 
 ### 0.4 — Functional HUD editor
 - Draggable HUD elements
