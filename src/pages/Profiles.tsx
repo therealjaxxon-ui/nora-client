@@ -180,6 +180,7 @@ export function Profiles({ preferences, updatePreferences }: { preferences: Pref
 
     <section className="settings-panel">
       <div className="panel-heading"><div className="panel-icon"><UserRound size={18}/></div><div><h3>Local profiles</h3><p>{data.profiles.length} saved profile{data.profiles.length === 1 ? "" : "s"} · stored on this device</p></div><span className="profiles-local-tag">LOCAL ONLY</span></div>
+      <div className="profile-tools"><button className="button crosshair-secondary" onClick={exportProfiles}><Download size={14}/> Export profiles</button><button className="button crosshair-secondary" onClick={() => importInput.current?.click()}><Upload size={14}/> Import profiles</button><input ref={importInput} className="profile-file-input" type="file" accept=".json,application/json" onChange={importProfiles}/></div>
       <div className="profile-list">
         {data.profiles.map(profile => <button key={profile.id} className={`profile-row ${data.activeProfileId === profile.id ? "selected" : ""}`} onClick={() => activate(profile)}>
           <div className="profile-symbol"><UserRound size={17}/></div>
