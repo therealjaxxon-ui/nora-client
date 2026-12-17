@@ -31,6 +31,7 @@ Crosshair Studio saves a local preview configuration; it does not change the cro
 
 ## Project tracking
 
+- [Bloxd.io UI navigation map](docs/BLOXD-NAVIGATION-MAP.md) — live inspection reference for menus, game discovery and settings
 - [Roadmap](ROADMAP.md)
 - [Open issues and planned work](https://github.com/therealjaxxon-ui/nora-client/issues)
 - [Pull requests and code review](https://github.com/therealjaxxon-ui/nora-client/pulls)
@@ -108,5 +109,6 @@ src/                 React UI and local application logic
 src-tauri/           Rust/Tauri desktop shell and capabilities
 .github/             CI workflow and issue templates
 ROADMAP.md           Project milestones
+docs/                 UI research and navigation references
 CONTRIBUTING.md      Development and pull request guidance
 ```
