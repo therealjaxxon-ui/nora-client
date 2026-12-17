@@ -2,7 +2,7 @@
 
 NORA CLIENT is an independent Tauri 2 desktop bloxd.io client foundation for Windows and Linux.
 
-## Current scope (0.1.3)
+## Current scope (0.1.4)
 
 - Premium dark-purple desktop UI
 - Main menu dashboard with quick navigation, tool statuses and project progress
@@ -11,7 +11,7 @@ NORA CLIENT is an independent Tauri 2 desktop bloxd.io client foundation for Win
 - Local settings persistence using the Tauri Store plugin
 - Crosshair Studio with live local preview, styles, colour, size, thickness, gap, opacity, outline and saved presets
 - Local-only cosmetic concept preview
-- HUD layout mockup with adjustable sample element positions
+- Draggable HUD preview elements with adjustable positions, visibility toggles and local layout persistence
 - No Bloxd integration
 
 ## Updates
@@ -20,6 +20,7 @@ NORA CLIENT is an independent Tauri 2 desktop bloxd.io client foundation for Win
 - **0.1.1** - Added Crosshair Studio with configurable local previews and saved presets.
 - **0.1.2** - Added the first main menu dashboard draft with quick navigation, tool-status labels and a project-progress snapshot.
 - **0.1.3** - Replaced the hard-coded Profiles prototype with persistent local profile management. Profiles can be created, renamed, duplicated, activated, updated from current preferences, reset and deleted.
+- **0.1.4** - Made HUD Studio interactive: drag sample elements on the preview canvas, adjust positions with sliders, toggle visibility and save the layout locally.
 
 ## Important integration boundary
 
