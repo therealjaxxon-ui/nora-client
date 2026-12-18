@@ -4,14 +4,15 @@ NORA CLIENT is an independent Tauri 2 desktop PvP client for Windows and Linux, 
 
 NORA is an independent project and is not affiliated with or endorsed by Bloxd LTD.
 
-## Current scope (0.1.8)
+## Current scope (0.2.0)
 
-- Custom NORA game library is the default launch screen
-- Eight curated game launch routes: Bedwars, Lucky Bedwars, Skywars, Survival, One Block, Skyblock, Creative and Bloxd SMP
+- NORA's signature purple-and-black visual identity, with electric-purple accents across the desktop shell and game launcher
+- Redesigned NORA launcher with a featured Bedwars launch panel, eight game-mode cards, setup shortcuts and active-account context
+- Custom NORA game library with eight curated launch routes: Bedwars, Lucky Bedwars, Skywars, Survival, One Block, Skyblock, Creative and Bloxd SMP
 - Native Tauri child webview opens the selected public Bloxd route inside the NORA desktop window
 - Multi-account manager with separately stored Bloxd browser sessions and one-click switching
 - Existing default Bloxd session is preserved when upgrading; additional accounts use separate webview data directories
-- Separate NORA navigation for Game Library, Game Session, Accounts, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings
+- Separate NORA navigation for Play, Active Session, Accounts, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings
 - Local profile manager with create, rename, duplicate, delete, activate, reset, JSON import and export
 - Crosshair Studio with configurable local previews and saved presets
 - Draggable HUD Studio preview with adjustable positions, visibility toggles and local layout persistence
@@ -28,7 +29,9 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 - **0.1.4** - Made HUD Studio interactive: drag sample elements on the preview canvas, adjust positions with sliders, toggle visibility and save the layout locally.
 - **0.1.5** - Added validated JSON import and export for local profiles, including duplicate-name handling and a 1 MB import size limit.
 - **0.1.6** - Embedded the unmodified public Bloxd.io website in a native Tauri child webview and introduced the first desktop game session.
-- **0.1.7** - Replaced the default dashboard with a NORA-designed game library, added eight curated Bloxd game-mode launch routes and reorganized navigation around the game session and PvP tools.\n- **0.1.8** - Added local multi-account management, separate persistent browser data directories for additional Bloxd accounts, account labels and account switching. The existing default session is retained.
+- **0.1.7** - Replaced the default dashboard with a NORA-designed game library, added eight curated Bloxd game-mode launch routes and reorganized navigation around the game session and PvP tools.
+- **0.1.8** - Added local multi-account management, separate persistent browser data directories for additional Bloxd accounts, account labels and account switching. The existing default session is retained.
+- **0.2.0** - Introduced NORA's purple and black visual identity, redesigned the desktop navigation and rebuilt the game launcher around a featured Bedwars panel, game-mode library, setup shortcuts and active-account context.
 
 ## Bloxd integration boundary
 
