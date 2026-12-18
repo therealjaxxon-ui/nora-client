@@ -9,7 +9,7 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [x] Implement Crosshair Studio, HUD Studio, Profiles and local companion tools
 - [x] Add the NORA-designed game library and eight curated Bloxd launch routes
 - [x] Add the multi-account session manager
-- [x] Define a distinctive NORA visual identity instead of a generic game-hub reskin
+- [x] Define NORA's purple-and-black visual identity instead of a generic game-hub reskin
 - [x] Redesign desktop navigation, branding and account switcher
 - [x] Rebuild the launcher around a featured Bedwars launch panel
 - [x] Retain all eight game routes and setup-tool shortcuts
