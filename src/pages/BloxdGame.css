@@ -14,7 +14,7 @@
 .bloxd-origin-note { margin-left:3px;color:#776d83;font-size:7px;letter-spacing:1px;font-weight:800; }
 .bloxd-toolbar-note { display:flex;align-items:center;gap:6px;color:#82798d;font-size:8px; }
 .bloxd-toolbar-note svg { color:#91cba8; }
-.bloxd-webview-frame { position:relative;flex:1;min-height:400px;overflow:hidden;border:1px solid #30283c;border-radius:0 0 11px 11px;background:#09080d;box-shadow:0 14px 38px #0003; }
+.bloxd-webview-frame { position:relative;flex:none;height:calc(100vh - 360px);min-height:350px;overflow:hidden;border:1px solid #30283c;border-radius:0 0 11px 11px;background:#09080d;box-shadow:0 14px 38px #0003; }
 .bloxd-webview-host { position:absolute;inset:0; }
 .bloxd-placeholder { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;background:radial-gradient(ellipse at 50% 42%,#30213f 0%,#15111c 42%,#0c0a10 100%);color:#bba5df; }
 .bloxd-placeholder > svg { color:#b99bea; }
