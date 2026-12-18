@@ -3,7 +3,6 @@ import {
   Activity, ChevronDown, Crosshair, Gamepad2, Layers3, Palette, Settings2, ShieldCheck, UserRound, Users, Zap
 } from "lucide-react";
 import type { Page } from "../types";
-import "../nora020.css";
 
 const playItems: { id: Page; label: string; icon: typeof Gamepad2 }[] = [
   { id: "launcher", label: "Play", icon: Gamepad2 },
@@ -38,21 +37,9 @@ export function Shell({
   children: ReactNode;
   activeAccountName: string;
 }) {
-  const renderNav = (items: typeof playItems) => items.map(item => {
-    const Icon = item.icon;
-    const active = page === item.id;
-    return (
-      <button key={item.id} className={`nora20-nav-item ${active ? "is-active" : ""}`} onClick={() => setPage(item.id)} aria-current={active ? "page" : undefined}>
-        <Icon size={17} strokeWidth={1.9}/>
-        <span>{item.label}</span>
-        {active && <span className="nora20-nav-indicator"/>}
-      </button>
-    );
-  });
-
   return (
     <div className="app-shell nora20-shell">
-      <aside className="nora20-sidebar">
+      <aside className="sidebar nora20-sidebar">
         <button className="nora20-brand" onClick={() => setPage("launcher")} aria-label="NORA home">
           <span className="nora20-brand-mark"><span>N</span><i/></span>
           <span className="nora20-brand-copy"><strong>NORA</strong><small>COMPETITIVE CLIENT</small></span>
@@ -60,7 +47,17 @@ export function Shell({
         </button>
 
         <div className="nora20-sidebar-caption">WORKSPACE</div>
-        <nav className="nora20-nav">{renderNav(playItems)}</nav>
+        <nav className="nora20-nav">
+          {playItems.map(item => {
+            const Icon = item.icon;
+            const active = page === item.id;
+            return (
+              <button key={item.id} className={`nora20-nav-item ${active ? "is-active" : ""}`} onClick={() => setPage(item.id)} aria-current={active ? "page" : undefined}>
+                <Icon size={17} strokeWidth={1.9}/><span>{item.label}</span>{active && <span className="nora20-nav-indicator"/>}
+              </button>
+            );
+          })}
+        </nav>
 
         <div className="nora20-sidebar-caption nora20-tools-caption">LOADOUT TOOLS</div>
         <nav className="nora20-nav">
@@ -69,9 +66,7 @@ export function Shell({
             const active = page === item.id;
             return (
               <button key={item.id} className={`nora20-nav-item ${active ? "is-active" : ""}`} onClick={() => setPage(item.id)} aria-current={active ? "page" : undefined}>
-                <Icon size={17} strokeWidth={1.9}/>
-                <span>{item.label}</span>
-                {active && <span className="nora20-nav-indicator"/>}
+                <Icon size={17} strokeWidth={1.9}/><span>{item.label}</span>{active && <span className="nora20-nav-indicator"/>}
               </button>
             );
           })}
