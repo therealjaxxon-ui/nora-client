@@ -1,7 +1,7 @@
 {
   "name": "nora-client",
   "private": true,
-  "version": "0.1.5",
+  "version": "0.1.6",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -24,4 +24,3 @@
     "typescript": "~5.6.2",
     "vite": "^6.0.5"
   }
-}
