@@ -1,4 +1,4 @@
-use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Shortcut, ShortcutState};
 
 #[tauri::command]
@@ -37,6 +37,7 @@ pub fn run() {
                         } else {
                             let _ = window.show();
                             let _ = window.set_focus();
+                            let _ = window.emit("nora-overlay-refresh", ());
                         }
                     }
                 })
