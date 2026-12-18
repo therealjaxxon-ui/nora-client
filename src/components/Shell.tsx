@@ -5,6 +5,7 @@ import {
 import type { Page } from "../types";
 
 const navItems: { id: Page; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "bloxd", label: "Play Bloxd", icon: Gamepad2 },
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "crosshair", label: "Crosshair Studio", icon: Crosshair },
   { id: "hud", label: "HUD Studio", icon: Gamepad2 },
@@ -39,11 +40,11 @@ export function Shell({
           </button>
           <div className="sidebar-card">
             <div className="sidebar-card-icon"><ShieldCheck size={17}/></div>
-            <div><strong>Safe by design</strong><small>Game integration disabled</small></div>
+            <div><strong>Official website</strong><small>Unmodified game session</small></div>
           </div>
           <div className="user-row">
             <div className="avatar">N</div>
-            <div className="user-meta"><strong>Local profile</strong><small>Not signed in</small></div>
+            <div className="user-meta"><strong>Local profile</strong><small>Not signed in to NORA</small></div>
             <ChevronDown size={15} className="muted"/>
           </div>
         </div>
@@ -51,10 +52,10 @@ export function Shell({
       <main className="main-area">
         <header className="topbar">
           <div className="breadcrumb"><span>NORA CLIENT</span><span className="crumb-slash">/</span><strong>{navItems.find(n => n.id === page)?.label ?? "Settings"}</strong></div>
-          <div className="topbar-right"><span className="status-dot"/><span>LOCAL MODE</span><div className="topbar-divider"/><button className="icon-button" title="About NORA"><CircleHelp size={17}/></button></div>
+          <div className="topbar-right"><span className="status-dot"/><span>DESKTOP MODE</span><div className="topbar-divider"/><button className="icon-button" title="About NORA"><CircleHelp size={17}/></button></div>
         </header>
         <div className="page-content">{children}</div>
-        <footer className="footer"><span>NORA CLIENT <b>0.1.0</b></span><span>Independent desktop prototype <i>•</i> Bloxd integration disabled</span></footer>
+        <footer className="footer"><span>NORA CLIENT <b>0.1.6</b></span><span>Independent Bloxd webview client <i>•</i> No game modifications</span></footer>
       </main>
     </div>
   );
