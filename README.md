@@ -6,7 +6,7 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 
 ## Current scope (0.2.0)
 
-- NORA's signature purple and black, with electric-purple accents visual identity across the desktop shell and game launcher
+- NORA's signature purple-and-black visual identity, with electric-purple accents across the desktop shell and game launcher
 - Redesigned NORA launcher with a featured Bedwars launch panel, eight game-mode cards, setup shortcuts and active-account context
 - Custom NORA game library with eight curated launch routes: Bedwars, Lucky Bedwars, Skywars, Survival, One Block, Skyblock, Creative and Bloxd SMP
 - Native Tauri child webview opens the selected public Bloxd route inside the NORA desktop window
