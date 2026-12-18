@@ -1,8 +1,9 @@
 .bloxd-page { display:flex;flex-direction:column;gap:13px;min-height:0;height:100%; }
 .bloxd-heading { display:flex;align-items:end;justify-content:space-between;gap:18px; }
 .bloxd-heading h1 { margin:8px 0 5px;font-size:29px;letter-spacing:-1px; }
-.bloxd-heading h1 span { color:var(--accent-2); }
+.bloxd-heading h1 span { color:var(--accent-2);font-size:13px;letter-spacing:1px; }
 .bloxd-heading p { margin:0;color:#91899c;font-size:11px; }
+.bloxd-back-button { display:inline-flex;align-items:center;gap:6px;margin:0 0 13px;padding:6px 8px;border:1px solid #3a3047;border-radius:6px;background:#1b1524;color:#bca7d2;font-size:8px;font-weight:900;letter-spacing:1px;cursor:pointer; }
 .bloxd-session-status { display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #302a3b;border-radius:20px;background:#17131f;color:#aaa0b6;font-size:8px;font-weight:800;letter-spacing:1px;white-space:nowrap; }
 .bloxd-state-dot { width:7px;height:7px;border-radius:50%;background:#b39a70;box-shadow:0 0 8px #b39a7066; }
 .bloxd-state-dot.ready { background:#80c99d;box-shadow:0 0 9px #80c99d88; }
