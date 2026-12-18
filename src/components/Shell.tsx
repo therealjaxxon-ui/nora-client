@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Activity, Blocks, ChevronDown, Crosshair, Gamepad2, Layers3, Palette, Settings2, ShieldCheck, UserRound, Users, Zap } from "lucide-react";
 import type { ModuleId, ModuleState } from "../lib/moduleRegistry";
-import type { Page, QuickMenuShortcut } from "../types";
-import { QuickMenu } from "./QuickMenu";
+import type { Page } from "../types";
 
 const playItems: { id: Page; label: string; icon: typeof Gamepad2 }[] = [
   { id: "launcher", label: "Play", icon: Gamepad2 },
@@ -21,24 +20,10 @@ const pageLabels: Partial<Record<Page, string>> = {
   profiles: "Profiles", settings: "Settings", modules: "Module Center"
 };
 
-export function Shell({ page, setPage, children, activeAccountName, moduleState, quickMenuShortcut }: {
+export function Shell({ page, setPage, children, activeAccountName, moduleState }: {
   page: Page; setPage: (page: Page) => void; children: ReactNode;
-  activeAccountName: string; moduleState: ModuleState; quickMenuShortcut: QuickMenuShortcut;
+  activeAccountName: string; moduleState: ModuleState;
 }) {
-  const [quickMenuOpen, setQuickMenuOpen] = useState(false);
-  const closeQuickMenu = useCallback(() => setQuickMenuOpen(false), []);
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      const typing = !!target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName));
-      if (event.key === "Escape" && quickMenuOpen) { event.preventDefault(); closeQuickMenu(); return; }
-      if (typing || event.repeat) return;
-      const matches = quickMenuShortcut === "ShiftRight" ? event.code === "ShiftRight" : event.code === quickMenuShortcut;
-      if (matches) { event.preventDefault(); setQuickMenuOpen(open => !open); }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [quickMenuOpen, quickMenuShortcut, closeQuickMenu]);
   return <div className="app-shell nora20-shell">
     <aside className="sidebar nora20-sidebar">
       <button className="nora20-brand" onClick={() => setPage("launcher")} aria-label="NORA home">
@@ -79,6 +64,5 @@ export function Shell({ page, setPage, children, activeAccountName, moduleState,
       <div className="page-content nora20-page-content">{children}</div>
       <footer className="footer nora20-footer"><span><b>NORA CLIENT</b> <i>0.4.0</i></span><span>Independent PvP desktop client <i>·</i> Official Bloxd session</span></footer>
     </main>
-    <QuickMenu open={quickMenuOpen} onClose={closeQuickMenu} onNavigate={setPage} moduleState={moduleState} shortcut={quickMenuShortcut}/>
   </div>;
 }
