@@ -3,14 +3,14 @@ import { useState } from "react";
 
 const colours = ["#9B75E8", "#E69ABF", "#78A9D8", "#80B9A1", "#D8B36D", "#E6E0EE"];
 
-export function Cosmetics() {
+export function Cosmetics({ previewGlow = true }: { previewGlow?: boolean }) {
   const [colour, setColour] = useState(colours[0]);
   const [label, setLabel] = useState("NORA Explorer");
   return <div className="page-stack">
     <div className="page-heading"><div className="eyebrow">YOUR LOOK, YOUR WAY</div><h1>Cosmetics</h1><p>Explore appearance concepts and local previews.</p></div>
     <div className="cosmetics-layout">
       <section className="skin-preview-card"><div className="skin-preview-top"><span>LOCAL PREVIEW</span><span className="local-pill"><ShieldCheck size={12}/> OFFLINE</span></div>
-        <div className="avatar-stage"><div className="avatar-glow"/><div className="pixel-character"><div className="pixel-head" style={{ background: colour }}><div className="pixel-hair"/></div><div className="pixel-body" style={{ background: colour }}/><div className="pixel-arm left"/><div className="pixel-arm right"/><div className="pixel-leg left"/><div className="pixel-leg right"/></div></div>
+        <div className="avatar-stage">{previewGlow && <div className="avatar-glow"/>}<div className="pixel-character"><div className="pixel-head" style={{ background: colour }}><div className="pixel-hair"/></div><div className="pixel-body" style={{ background: colour }}/><div className="pixel-arm left"/><div className="pixel-arm right"/><div className="pixel-leg left"/><div className="pixel-leg right"/></div></div>
         <div className="skin-caption"><strong>{label || "Untitled appearance"}</strong><small>Concept preview · Not exported to Bloxd</small></div>
       </section>
       <section className="settings-panel cosmetic-editor"><div className="panel-heading"><div className="panel-icon"><Palette size={18}/></div><div><h3>Appearance concept</h3><p>Customize this local placeholder.</p></div></div>
