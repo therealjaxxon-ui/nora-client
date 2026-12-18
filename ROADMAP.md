@@ -17,15 +17,27 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Manually verify layout and native session behavior on Linux/WebKitGTK
 - [ ] Manually verify layout and native session behavior on Windows/WebView2
 
-## Current milestone: 0.3.0 — NORA Core and Module System
+## Completed milestone: 0.3.0 — NORA Core and Module System
 - [x] Define a typed module manifest and lifecycle for NORA-owned local features
 - [x] Build a persistent module registry using the existing local Tauri Store
 - [x] Add a searchable Module Center with category filters
 - [x] Add persistent enable/disable controls and per-module settings
 - [x] Connect module state to navigation and guard disabled tools
 - [x] Wire settings into Crosshair Studio, HUD Studio, Cosmetics Preview and Local Profiles
-- [ ] Run frontend build and Rust/Tauri compile checks for this milestone
+- [x] Frontend typecheck and production build passed on the 0.3.0 branch
+- [x] Rust/Tauri compile check passed on the 0.3.0 branch
 - [ ] Manually verify module persistence and navigation in the native desktop app
+
+## Current milestone: 0.4.0 — Quick Menu and Linux Packaging
+- [x] Add a searchable NORA quick menu with purple/black styling
+- [x] Add configurable Right Shift, F8 and F9 shortcuts while the NORA parent webview has focus
+- [x] Add Escape-to-close, click-outside-to-close and disabled-module filtering
+- [x] Correct package, Rust and Tauri version metadata to 0.4.0
+- [x] Add Linux Debian and AppImage packaging workflow
+- [x] Frontend typecheck and production build passed for the 0.4.0 metadata commit
+- [ ] Confirm Rust/Tauri compile and Linux package jobs for the 0.4.0 metadata commit
+- [ ] Manually install and test on Zorin OS / WebKitGTK
+- [ ] Implement and validate a native always-on-top overlay with a global shortcut so the menu can appear over the embedded Bloxd session
 
 ## Next milestones
 
