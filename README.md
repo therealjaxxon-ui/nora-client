@@ -6,7 +6,7 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 
 ## Current scope (0.2.0)
 
-- NORA's signature graphite, warm-white and signal-lime visual identity across the desktop shell and game launcher
+- NORA's signature purple and black, with electric-purple accents visual identity across the desktop shell and game launcher
 - Redesigned NORA launcher with a featured Bedwars launch panel, eight game-mode cards, setup shortcuts and active-account context
 - Custom NORA game library with eight curated launch routes: Bedwars, Lucky Bedwars, Skywars, Survival, One Block, Skyblock, Creative and Bloxd SMP
 - Native Tauri child webview opens the selected public Bloxd route inside the NORA desktop window
@@ -31,7 +31,7 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 - **0.1.6** - Embedded the unmodified public Bloxd.io website in a native Tauri child webview and introduced the first desktop game session.
 - **0.1.7** - Replaced the default dashboard with a NORA-designed game library, added eight curated Bloxd game-mode launch routes and reorganized navigation around the game session and PvP tools.
 - **0.1.8** - Added local multi-account management, separate persistent browser data directories for additional Bloxd accounts, account labels and account switching. The existing default session is retained.
-- **0.2.0** - Introduced NORA's graphite and signal-lime visual identity, redesigned the desktop navigation and rebuilt the game launcher around a featured Bedwars panel, game-mode library, setup shortcuts and active-account context.
+- **0.2.0** - Introduced NORA's purple and black visual identity, redesigned the desktop navigation and rebuilt the game launcher around a featured Bedwars panel, game-mode library, setup shortcuts and active-account context.
 
 ## Bloxd integration boundary
 
