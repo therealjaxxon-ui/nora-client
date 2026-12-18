@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { emit } from "@tauri-apps/api/event";
+import { emit, listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { QuickMenu } from "./QuickMenu";
 import { defaultModuleState, readModuleState, type ModuleState } from "../lib/moduleRegistry";
@@ -14,12 +14,23 @@ export function QuickMenuOverlay() {
     document.documentElement.style.background = "transparent";
     document.body.style.background = "transparent";
     document.body.style.minWidth = "0";
-    Promise.all([readModuleState(), readPreferences()])
-      .then(([modules, preferences]) => {
-        setModuleState(modules);
-        setShortcut(preferences.quickMenuShortcut);
-      })
-      .catch(error => console.warn("NORA overlay could not load saved preferences.", error));
+
+    const refresh = () => {
+      void Promise.all([readModuleState(), readPreferences()])
+        .then(([modules, preferences]) => {
+          setModuleState(modules);
+          setShortcut(preferences.quickMenuShortcut);
+        })
+        .catch(error => console.warn("NORA overlay could not refresh saved preferences.", error));
+    };
+
+    refresh();
+    let unlisten: (() => void) | undefined;
+    void listen("nora-overlay-refresh", refresh)
+      .then(dispose => { unlisten = dispose; })
+      .catch(error => console.warn("NORA overlay refresh listener could not start.", error));
+
+    return () => unlisten?.();
   }, []);
 
   const close = () => {
