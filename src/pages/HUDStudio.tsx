@@ -56,7 +56,8 @@ export function HUDStudio({ snapToGrid = true }: { snapToGrid?: boolean }) {
     if (loaded) void saveLayout(items);
   }, [items, loaded]);
 
-  const position = (value: number) => { const bounded = clamp(value); return snapToGrid ? clamp(Math.round(bounded / 5) * 5) : bounded; };\n  const move = (axis: "x" | "y", value: number) => setItems(old => old.map(item => item.id === selected ? { ...item, [axis]: position(value) } : item));
+  const position = (value: number) => { const bounded = clamp(value); return snapToGrid ? clamp(Math.round(bounded / 5) * 5) : bounded; };
+  const move = (axis: "x" | "y", value: number) => setItems(old => old.map(item => item.id === selected ? { ...item, [axis]: position(value) } : item));
   const toggle = (id: string) => setItems(old => old.map(item => item.id === id ? { ...item, visible: !item.visible } : item));
   const updateFromPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!draggingId.current || !canvasRef.current) return;
