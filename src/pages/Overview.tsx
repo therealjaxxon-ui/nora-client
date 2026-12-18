@@ -8,7 +8,6 @@ import {
   Gamepad2,
   Layers3,
   Palette,
-  Settings2,
   ShieldCheck,
   Sparkles,
   UserRound
@@ -108,7 +107,7 @@ export function Overview({ onNavigate }: { onNavigate: (page: Page) => void }) {
           {tools.map((tool) => {
             const Icon = tool.icon;
             return (
-              <button className="menu-tool-card" key={tool.id} onClick={() => onNavigate(tool.id)}>
+              <button className={`menu-tool-card ${tool.id === "bloxd" ? "menu-tool-card-primary" : ""}`} key={tool.id} onClick={() => onNavigate(tool.id)}>
                 <div className={`menu-tool-icon ${tool.iconTone}`}><Icon size={19} /></div>
                 <div className="menu-tool-card-arrow"><ArrowUpRight size={16} /></div>
                 <h3>{tool.title}</h3>
