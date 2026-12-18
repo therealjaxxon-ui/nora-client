@@ -6,7 +6,7 @@ import "./Profiles.css";
 
 type ProfileData = { profiles: LocalProfile[]; activeProfileId: string };
 
-export function Profiles({ preferences, updatePreferences }: { preferences: Preferences; updatePreferences: (next: Preferences) => void }) {
+export function Profiles({ preferences, updatePreferences, confirmDelete = true }: { preferences: Preferences; updatePreferences: (next: Preferences) => void; confirmDelete?: boolean }) {
   const [data, setData] = useState<ProfileData>({ profiles: [], activeProfileId: "" });
   const [loaded, setLoaded] = useState(false);
   const [newName, setNewName] = useState("");
