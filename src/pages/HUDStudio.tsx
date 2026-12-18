@@ -37,7 +37,7 @@ function clamp(value: number) {
   return Math.max(5, Math.min(95, Number.isFinite(value) ? value : 50));
 }
 
-export function HUDStudio() {
+export function HUDStudio({ snapToGrid = true }: { snapToGrid?: boolean }) {
   const [items, setItems] = useState<HudItem[]>(initial);
   const [selected, setSelected] = useState("crosshair");
   const [loaded, setLoaded] = useState(false);
@@ -56,13 +56,14 @@ export function HUDStudio() {
     if (loaded) void saveLayout(items);
   }, [items, loaded]);
 
-  const move = (axis: "x" | "y", value: number) => setItems(old => old.map(item => item.id === selected ? { ...item, [axis]: clamp(value) } : item));
+  const position = (value: number) => { const bounded = clamp(value); return snapToGrid ? clamp(Math.round(bounded / 5) * 5) : bounded; };
+  const move = (axis: "x" | "y", value: number) => setItems(old => old.map(item => item.id === selected ? { ...item, [axis]: position(value) } : item));
   const toggle = (id: string) => setItems(old => old.map(item => item.id === id ? { ...item, visible: !item.visible } : item));
   const updateFromPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!draggingId.current || !canvasRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = clamp(((event.clientX - rect.left) / rect.width) * 100);
-    const y = clamp(((event.clientY - rect.top) / rect.height) * 100);
+    const x = position(((event.clientX - rect.left) / rect.width) * 100);
+    const y = position(((event.clientY - rect.top) / rect.height) * 100);
     const id = draggingId.current;
     setItems(old => old.map(item => item.id === id ? { ...item, x, y } : item));
   };
@@ -84,9 +85,9 @@ export function HUDStudio() {
         <div className="element-list">{items.map(item => <div key={item.id} className={`element-row ${selected === item.id ? "chosen" : ""}`}><button className="element-select" onClick={() => setSelected(item.id)}><Grip size={14}/><span>{item.name}</span></button><button className="icon-button small" onClick={() => toggle(item.id)} aria-label={`${item.visible ? "Hide" : "Show"} ${item.name}`}>{item.visible ? <Eye size={15}/> : <EyeOff size={15}/>}</button></div>)}</div>
         <div className="editor-divider"/>
         <div className="controls-heading"><div><h3>{current.name}</h3><p>Position on preview canvas.</p></div></div>
-        <label className="range-label" htmlFor="hud-x">HORIZONTAL <b>{Math.round(current.x)}%</b></label><input id="hud-x" type="range" min="5" max="95" value={current.x} onChange={event => move("x", Number(event.target.value))}/>
-        <label className="range-label" htmlFor="hud-y">VERTICAL <b>{Math.round(current.y)}%</b></label><input id="hud-y" type="range" min="5" max="95" value={current.y} onChange={event => move("y", Number(event.target.value))}/>
-        <div className="editor-footnote"><MousePointer2 size={14}/> Drag an element on the preview, or fine-tune its position with the sliders.</div>
+        <label className="range-label" htmlFor="hud-x">HORIZONTAL <b>{Math.round(current.x)}%</b></label><input id="hud-x" type="range" min="5" max="95" step={snapToGrid ? 5 : 1} value={current.x} onChange={event => move("x", Number(event.target.value))}/>
+        <label className="range-label" htmlFor="hud-y">VERTICAL <b>{Math.round(current.y)}%</b></label><input id="hud-y" type="range" min="5" max="95" step={snapToGrid ? 5 : 1} value={current.y} onChange={event => move("y", Number(event.target.value))}/>
+        <div className="editor-footnote"><MousePointer2 size={14}/> Drag an element on the preview, or fine-tune its position with the sliders. {snapToGrid ? "Grid snapping is on." : "Free positioning is on."}</div>
         <div className="editor-footnote"><Save size={14}/> {loaded ? "Your layout is saved locally." : "Loading saved layout…"}</div>
         {notice && <p className="crosshair-notice" role="status">{notice}</p>}
       </section>

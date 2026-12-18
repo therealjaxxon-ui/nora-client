@@ -6,7 +6,7 @@ import "./Profiles.css";
 
 type ProfileData = { profiles: LocalProfile[]; activeProfileId: string };
 
-export function Profiles({ preferences, updatePreferences }: { preferences: Preferences; updatePreferences: (next: Preferences) => void }) {
+export function Profiles({ preferences, updatePreferences, confirmDelete = true }: { preferences: Preferences; updatePreferences: (next: Preferences) => void; confirmDelete?: boolean }) {
   const [data, setData] = useState<ProfileData>({ profiles: [], activeProfileId: "" });
   const [loaded, setLoaded] = useState(false);
   const [newName, setNewName] = useState("");
@@ -164,6 +164,7 @@ export function Profiles({ preferences, updatePreferences }: { preferences: Pref
 
   const deleteProfile = () => {
     if (!activeProfile || data.profiles.length <= 1) return;
+    if (confirmDelete && !window.confirm(`Delete the profile “${activeProfile.name}”? This cannot be undone.`)) return;
     const remaining = data.profiles.filter(profile => profile.id !== activeProfile.id);
     const next = remaining[0];
     setData({ profiles: remaining, activeProfileId: next.id });

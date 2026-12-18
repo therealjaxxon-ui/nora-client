@@ -75,7 +75,7 @@ function CrosshairMark({ config }: { config: CrosshairConfig }) {
   return <div className="crosshair-mark">{segment(true, -1)}{segment(true, 1)}{segment(false, -1)}{segment(false, 1)}</div>;
 }
 
-export function CrosshairStudio() {
+export function CrosshairStudio({ showGrid = false }: { showGrid?: boolean }) {
   const [config, setConfig] = useState<CrosshairConfig>(defaults);
   const [presets, setPresets] = useState<SavedPreset[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -121,7 +121,7 @@ export function CrosshairStudio() {
     <div className="crosshair-workspace">
       <section className="crosshair-preview-panel">
         <div className="crosshair-panel-top"><div><span className="crosshair-kicker">LIVE PREVIEW</span><strong>{config.name || "Untitled crosshair"}</strong></div><span className="local-tag"><span/> LOCAL ONLY</span></div>
-        <div className={bgClass}><div className="scene-horizon"/><div className="scene-block block-a"/><div className="scene-block block-b"/><CrosshairMark config={config}/><span className="scene-caption">NORA · CROSSHAIR PREVIEW</span></div>
+        <div className={`${bgClass} ${showGrid ? "crosshair-grid-enabled" : ""}`} ><div className="scene-horizon"/><div className="scene-block block-a"/><div className="scene-block block-b"/><CrosshairMark config={config}/><span className="scene-caption">NORA · CROSSHAIR PREVIEW</span></div>
         <div className="preview-backgrounds"><span>BACKGROUND</span>{(["forest", "stone", "night"] as const).map(bg => <button key={bg} className={config.background === bg ? "selected" : ""} onClick={() => update("background", bg)}>{bg}</button>)}</div>
       </section>
       <section className="crosshair-editor settings-panel">
