@@ -41,6 +41,7 @@ The child-webview creation API is currently marked unstable by Tauri. This integ
 ## Project tracking
 
 - [Bloxd.io UI navigation map](docs/BLOXD-NAVIGATION-MAP.md) — live inspection reference for menus, game discovery and settings
+- [Integration strategy](docs/INTEGRATION-STRATEGY.md) — staged technical plan, permission boundaries and release gates
 - [Roadmap](ROADMAP.md)
 - [Open issues and planned work](https://github.com/therealjaxxon-ui/nora-client/issues)
 - [Pull requests and code review](https://github.com/therealjaxxon-ui/nora-client/pulls)
