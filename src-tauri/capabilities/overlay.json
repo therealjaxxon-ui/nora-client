@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "nora-overlay",
+  "description": "Allows the NORA quick-menu overlay to read local preferences and hide itself.",
+  "windows": ["nora-overlay"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:allow-hide",
+    "store:default"
+  ]
+}
