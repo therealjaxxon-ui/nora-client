@@ -1,15 +1,5 @@
 import {
-  ArrowUpRight,
-  Blocks,
-  Castle,
-  Compass,
-  Crosshair,
-  Gamepad2,
-  Gem,
-  Layers3,
-  Swords,
-  Trophy,
-  Zap
+  ArrowRight, ArrowUpRight, Blocks, Castle, Check, ChevronRight, Compass, Crosshair, Gamepad2, Gem, Layers3, Shield, Swords, Trophy, Zap
 } from "lucide-react";
 import "./GameLauncher.css";
 
@@ -18,72 +8,95 @@ export type GameMode = "bedwars" | "luckyBedwars" | "skywars" | "survival" | "on
 type ModeInfo = {
   id: GameMode;
   name: string;
-  subtitle: string;
-  tag: string;
+  description: string;
+  category: string;
   icon: typeof Swords;
   tone: string;
   route: string;
 };
 
 const modes: ModeInfo[] = [
-  { id: "bedwars", name: "Bedwars", subtitle: "Protect your bed. Break theirs.", tag: "PVP FAVOURITE", icon: Swords, tone: "bedwars", route: "/game/bedwars" },
-  { id: "luckyBedwars", name: "Lucky Bedwars", subtitle: "Bedwars, with a little chaos.", tag: "PARTY MODE", icon: Gem, tone: "lucky", route: "/game/luckyBedwars" },
-  { id: "skywars", name: "Skywars", subtitle: "Loot up and own the islands.", tag: "PVP", icon: Zap, tone: "skywars", route: "/game/skywars" },
-  { id: "survival", name: "Survival", subtitle: "Build, explore and survive.", tag: "CLASSIC", icon: Compass, tone: "survival", route: "/game/survival" },
-  { id: "oneBlock", name: "One Block", subtitle: "Start with one block. Go big.", tag: "PROGRESSION", icon: Blocks, tone: "oneblock", route: "/game/oneBlock" },
-  { id: "skyblock", name: "Skyblock", subtitle: "Make an island your own.", tag: "SANDBOX", icon: Layers3, tone: "skyblock", route: "/game/skyblock" },
-  { id: "creative", name: "Creative", subtitle: "Build without limits.", tag: "BUILD", icon: Castle, tone: "creative", route: "/game/creative" },
-  { id: "smp", name: "Bloxd SMP", subtitle: "A shared survival world.", tag: "MULTIPLAYER", icon: Gamepad2, tone: "smp", route: "/game/smp" }
+  { id: "bedwars", name: "Bedwars", description: "Protect your bed. Break theirs.", category: "COMPETITIVE", icon: Swords, tone: "bedwars", route: "/game/bedwars" },
+  { id: "luckyBedwars", name: "Lucky Bedwars", description: "A little chaos changes everything.", category: "PARTY PVP", icon: Gem, tone: "lucky", route: "/game/luckyBedwars" },
+  { id: "skywars", name: "Skywars", description: "Loot fast. Own the islands.", category: "PVP", icon: Zap, tone: "skywars", route: "/game/skywars" },
+  { id: "survival", name: "Survival", description: "Build, explore and stay alive.", category: "SURVIVAL", icon: Compass, tone: "survival", route: "/game/survival" },
+  { id: "oneBlock", name: "One Block", description: "One block. A whole new world.", category: "PROGRESSION", icon: Blocks, tone: "oneblock", route: "/game/oneBlock" },
+  { id: "skyblock", name: "Skyblock", description: "Turn a tiny island into an empire.", category: "SANDBOX", icon: Layers3, tone: "skyblock", route: "/game/skyblock" },
+  { id: "creative", name: "Creative", description: "Your build. Your rules.", category: "BUILDING", icon: Castle, tone: "creative", route: "/game/creative" },
+  { id: "smp", name: "Bloxd SMP", description: "A shared world to make your own.", category: "MULTIPLAYER", icon: Gamepad2, tone: "smp", route: "/game/smp" }
 ];
 
-export function GameLauncher({ onLaunch, onTool }: {
+export function GameLauncher({ onLaunch, onTool, accountName }: {
   onLaunch: (mode: GameMode, route: string) => void;
-  onTool: (tool: "crosshair" | "hud" | "profiles") => void;
+  onTool: (tool: "crosshair" | "hud" | "profiles" | "accounts") => void;
+  accountName: string;
 }) {
   return (
-    <main className="launcher-page">
-      <section className="launcher-hero">
-        <div className="launcher-hero-copy">
-          <div className="launcher-kicker"><span className="launcher-live-dot" /> NORA GAME HUB <span className="launcher-version">0.1.7</span></div>
-          <h1>Queue up.<br/><span>Lock in.</span></h1>
-          <p>Your Bloxd worlds, one clean launchpad. Pick a mode and jump straight in.</p>
-          <div className="launcher-hero-actions">
-            <button className="launcher-primary-action" onClick={() => onLaunch("bedwars", "/game/bedwars")}><Swords size={17}/> PLAY BEDWARS <ArrowUpRight size={15}/></button>
-            <span className="launcher-trust"><span/> OFFICIAL BLOXD SESSION</span>
-          </div>
+    <main className="nora20-launcher">
+      <section className="nora20-welcome-row">
+        <div>
+          <div className="nora20-overline"><span className="nora20-overline-line"/> YOUR NEXT MATCH STARTS HERE</div>
+          <h1>Make your<br/><span>move.</span></h1>
+          <p className="nora20-intro">A focused launchpad for the modes you play. No clutter. Just get in and play.</p>
         </div>
-        <div className="launcher-hero-visual" aria-hidden="true">
-          <div className="launcher-ring ring-one"/><div className="launcher-ring ring-two"/>
-          <div className="launcher-cube cube-back"/><div className="launcher-cube cube-front"/>
-          <div className="launcher-visual-label">NORA<br/><b>PVP</b></div>
-          <div className="launcher-visual-chip">BEDWARS / 01</div>
-        </div>
-        <div className="launcher-hero-bottom"><span>01 / GAME LIBRARY</span><span>BUILT FOR YOUR NEXT MATCH <Zap size={12}/></span></div>
+        <div className="nora20-welcome-stamp" aria-hidden="true"><span>N</span><small>PLAY<br/>YOUR WAY</small></div>
       </section>
 
-      <section className="launcher-modes-section">
-        <div className="launcher-section-head">
-          <div><span className="launcher-section-kicker">CHOOSE YOUR WORLD</span><h2>Game library</h2></div>
-          <span className="launcher-mode-count">08 MODES</span>
+      <section className="nora20-featured">
+        <div className="nora20-featured-art" aria-hidden="true">
+          <div className="nora20-art-grid"/>
+          <div className="nora20-art-orbit nora20-art-orbit-one"/>
+          <div className="nora20-art-orbit nora20-art-orbit-two"/>
+          <div className="nora20-art-emblem"><Swords size={62} strokeWidth={1.35}/></div>
+          <span className="nora20-art-index">N / 001</span>
+          <span className="nora20-art-coordinate">BEDWARS DIVISION</span>
         </div>
-        <div className="launcher-mode-grid">
+        <div className="nora20-featured-content">
+          <div className="nora20-featured-kicker"><span className="nora20-featured-dot"/> FEATURED MODE <span className="nora20-featured-number">01 / 08</span></div>
+          <h2>Bedwars</h2>
+          <p>Defend your bed. Take theirs. The NORA launchpad puts your main mode one click away.</p>
+          <div className="nora20-featured-tags"><span><Shield size={13}/> TEAM PVP</span><span><Zap size={13}/> FAST-PACED</span></div>
+          <button className="nora20-launch-button" onClick={() => onLaunch("bedwars", "/game/bedwars")}><Swords size={17}/> LAUNCH BEDWARS <ArrowRight size={16}/></button>
+          <div className="nora20-featured-footnote">OPENS THE OFFICIAL BLOXD GAME SESSION</div>
+        </div>
+      </section>
+
+      <section className="nora20-mode-section">
+        <div className="nora20-section-heading">
+          <div><div className="nora20-overline"><span className="nora20-overline-line"/> PICK YOUR MODE</div><h2>Game library <span>08</span></h2></div>
+          <div className="nora20-section-side">ALL MODES <ChevronRight size={14}/></div>
+        </div>
+        <div className="nora20-mode-grid">
           {modes.map((mode, index) => {
             const Icon = mode.icon;
-            return <button className={`launcher-mode-card mode-${mode.tone}`} key={mode.id} onClick={() => onLaunch(mode.id, mode.route)}>
-              <div className="launcher-mode-art"><div className="launcher-art-glow"/><Icon size={34}/><span className="launcher-art-number">{String(index + 1).padStart(2, "0")}</span></div>
-              <div className="launcher-mode-info"><span className="launcher-mode-tag">{mode.tag}</span><h3>{mode.name}</h3><p>{mode.subtitle}</p><span className="launcher-mode-play">LAUNCH MODE <ArrowUpRight size={13}/></span></div>
-            </button>;
+            return (
+              <button className={`nora20-mode-card nora20-mode-${mode.tone}`} key={mode.id} onClick={() => onLaunch(mode.id, mode.route)}>
+                <div className="nora20-mode-card-top"><span>{String(index + 1).padStart(2, "0")}</span><ArrowUpRight size={15}/></div>
+                <div className="nora20-mode-symbol"><Icon size={25} strokeWidth={1.7}/></div>
+                <div className="nora20-mode-category">{mode.category}</div>
+                <h3>{mode.name}</h3>
+                <p>{mode.description}</p>
+                <div className="nora20-mode-bottom"><span>OPEN MODE</span><span className="nora20-mode-arrow"><ArrowRight size={14}/></span></div>
+              </button>
+            );
           })}
         </div>
       </section>
 
-      <section className="launcher-tools-row">
-        <div><span className="launcher-section-kicker">YOUR LOADOUT</span><h2>Before you drop in</h2></div>
-        <button onClick={() => onTool("crosshair")}><Crosshair size={18}/><span><b>Crosshair</b><small>Build your reticle</small></span><ArrowUpRight size={14}/></button>
-        <button onClick={() => onTool("hud")}><Layers3 size={18}/><span><b>HUD Studio</b><small>Arrange your layout</small></span><ArrowUpRight size={14}/></button>
-        <button onClick={() => onTool("profiles")}><Trophy size={18}/><span><b>Profiles</b><small>Switch your setup</small></span><ArrowUpRight size={14}/></button>
+      <section className="nora20-prep-section">
+        <div className="nora20-prep-heading"><div className="nora20-overline"><span className="nora20-overline-line"/> YOUR SETUP</div><h2>Dial in before you drop.</h2></div>
+        <button className="nora20-prep-card" onClick={() => onTool("crosshair")}><span className="nora20-prep-icon"><Crosshair size={18}/></span><span><strong>Crosshair Studio</strong><small>Shape your reticle</small></span><ArrowUpRight size={15}/></button>
+        <button className="nora20-prep-card" onClick={() => onTool("hud")}><span className="nora20-prep-icon"><Layers3 size={18}/></span><span><strong>HUD Studio</strong><small>Arrange your layout</small></span><ArrowUpRight size={15}/></button>
+        <button className="nora20-prep-card" onClick={() => onTool("profiles")}><span className="nora20-prep-icon"><Trophy size={18}/></span><span><strong>Profiles</strong><small>Save your setup</small></span><ArrowUpRight size={15}/></button>
       </section>
-      <p className="launcher-disclaimer">NORA opens the official Bloxd website at the selected game route. Game account, matchmaking and gameplay remain controlled by Bloxd.</p>
+
+      <div className="nora20-session-strip">
+        <span className="nora20-session-icon"><Check size={14}/></span>
+        <span><strong>{accountName}</strong><small>Selected local account</small></span>
+        <button onClick={() => onTool("accounts")}>SWITCH ACCOUNT <ArrowUpRight size={13}/></button>
+        <span className="nora20-session-note">GAMEPLAY & SIGN-IN REMAIN ON BLOXD</span>
+      </div>
+      <p className="nora20-disclaimer">NORA is an independent desktop client. Game modes open on the official Bloxd website, which remains unmodified.</p>
     </main>
   );
 }
