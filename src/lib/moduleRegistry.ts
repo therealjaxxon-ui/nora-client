@@ -40,11 +40,18 @@ export const defaultModuleState: ModuleState = {
 const STORE_FILE = "nora-settings.json";
 const STORE_KEY = "modules-v1";
 
+function cloneDefaultModuleState(): ModuleState {
+  return Object.fromEntries(Object.entries(defaultModuleState).map(([id, preference]) => [
+    id,
+    { enabled: preference.enabled, settings: { ...preference.settings } }
+  ])) as ModuleState;
+}
+
 export async function readModuleState(): Promise<ModuleState> {
   try {
     const store = await load(STORE_FILE, { autoSave: 500 });
     const saved = await store.get<Partial<Record<ModuleId, Partial<ModulePreference>>>>(STORE_KEY);
-    const result = structuredClone(defaultModuleState);
+    const result = cloneDefaultModuleState();
     for (const definition of moduleDefinitions) {
       const entry = saved?.[definition.id];
       if (!entry || typeof entry !== "object") continue;
@@ -57,7 +64,7 @@ export async function readModuleState(): Promise<ModuleState> {
     return result;
   } catch (error) {
     console.warn("NORA module settings unavailable; using defaults.", error);
-    return structuredClone(defaultModuleState);
+    return cloneDefaultModuleState();
   }
 }
 
