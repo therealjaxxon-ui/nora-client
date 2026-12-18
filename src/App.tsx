@@ -44,7 +44,7 @@ export default function App() {
 
   return <Shell page={page} setPage={setPage}>
     {page === "launcher" && <GameLauncher onLaunch={launchGame} onTool={setPage}/>}
-    {page === "bloxd" && <BloxdGame key={selectedGame.route} path={selectedGame.route} mode={selectedGame.mode}/>}
+    {page === "bloxd" && <BloxdGame key={selectedGame.route} path={selectedGame.route} mode={selectedGame.mode} onBack={() => setPage("launcher")}/>}
     {page === "overview" && <Overview onNavigate={setPage}/>}
     {page === "crosshair" && <CrosshairStudio/>}
     {page === "hud" && <HUDStudio/>}
