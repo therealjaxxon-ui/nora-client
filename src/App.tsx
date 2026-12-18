@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { Shell } from "./components/Shell";
+import { QuickMenuOverlay } from "./components/QuickMenuOverlay";
 import { Overview } from "./pages/Overview";
 import { BloxdGame } from "./pages/BloxdGame";
 import { GameLauncher, type GameMode } from "./pages/GameLauncher";
@@ -30,6 +33,11 @@ const pageModules: Partial<Record<Page, ModuleId>> = {
 };
 
 export default function App() {
+  const isOverlayWindow = new URLSearchParams(window.location.search).get("overlay") === "1";
+  return isOverlayWindow ? <QuickMenuOverlay /> : <MainApp />;
+}
+
+function MainApp() {
   const [page, setPage] = useState<Page>("launcher");
   const [selectedGame, setSelectedGame] = useState<{ mode: GameMode; route: string }>({ mode: "bedwars", route: "/game/bedwars" });
   const [preferences, setPreferences] = useState<Preferences>(defaultPreferences);
@@ -60,10 +68,28 @@ export default function App() {
   }, [moduleState, modulesLoaded]);
 
   useEffect(() => {
-    document.documentElement.dataset.accent = preferences.accent;
-    document.documentElement.dataset.compact = String(preferences.compactMode);
-    document.documentElement.dataset.motion = String(preferences.animations);
-  }, [preferences]);
+    if (loaded) {
+      document.documentElement.dataset.accent = preferences.accent;
+      document.documentElement.dataset.compact = String(preferences.compactMode);
+      document.documentElement.dataset.motion = String(preferences.animations);
+    }
+  }, [preferences, loaded]);
+
+  useEffect(() => {
+    if (!loaded || !isTauri()) return;
+    invoke("set_quick_menu_shortcut", { shortcut: preferences.quickMenuShortcut }).catch(error => {
+      console.warn("NORA could not update its global quick-menu shortcut.", error);
+    });
+  }, [preferences.quickMenuShortcut, loaded]);
+
+  useEffect(() => {
+    if (!isTauri()) return;
+    let unlisten: (() => void) | undefined;
+    void listen<Page>("nora-navigate", event => setPage(event.payload))
+      .then(dispose => { unlisten = dispose; })
+      .catch(error => console.warn("NORA overlay navigation listener could not start.", error));
+    return () => unlisten?.();
+  }, []);
 
   useEffect(() => {
     if (!modulesLoaded) return;
@@ -90,7 +116,7 @@ export default function App() {
     setPage("bloxd");
   };
 
-  return <Shell page={page} setPage={setPage} activeAccountName={activeAccount.name} moduleState={moduleState} quickMenuShortcut={preferences.quickMenuShortcut}>
+  return <Shell page={page} setPage={setPage} activeAccountName={activeAccount.name} moduleState={moduleState}>
     {page === "launcher" && <GameLauncher onLaunch={launchGame} onTool={setPage} accountName={activeAccount.name}/>}
     {page === "bloxd" && <BloxdGame key={`${selectedGame.route}:${activeAccount.id}`} path={selectedGame.route} mode={selectedGame.mode} accountId={activeAccount.id} accountName={activeAccount.name} onBack={() => setPage("launcher")}/>}
     {page === "accounts" && <Accounts accounts={accountData.accounts} activeAccountId={accountData.activeAccountId} onAdd={addAccount} onRename={renameAccount} onLaunch={launchAccount}/>}

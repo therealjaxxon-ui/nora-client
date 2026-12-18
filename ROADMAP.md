@@ -28,34 +28,43 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [x] Rust/Tauri compile check passed on the 0.3.0 branch
 - [ ] Manually verify module persistence and navigation in the native desktop app
 
-## Current milestone: 0.4.0 — Quick Menu and Linux Packaging
+## Completed milestone: 0.4.0 — Quick Menu and Linux Packaging
 - [x] Add a searchable NORA quick menu with purple/black styling
 - [x] Add configurable Right Shift, F8 and F9 shortcuts while the NORA parent webview has focus
 - [x] Add Escape-to-close, click-outside-to-close and disabled-module filtering
 - [x] Correct package, Rust and Tauri version metadata to 0.4.0
 - [x] Add Linux Debian and AppImage packaging workflow
 - [x] Frontend typecheck and production build passed for the 0.4.0 metadata commit
-- [ ] Confirm Rust/Tauri compile and Linux package jobs for the 0.4.0 metadata commit
+- [x] Confirm Rust/Tauri compile and Linux package jobs for the 0.4.0 metadata commit (see CI run history)
 - [ ] Manually install and test on Zorin OS / WebKitGTK
-- [ ] Implement and validate a native always-on-top overlay with a global shortcut so the menu can appear over the embedded Bloxd session
+
+## Current milestone: 0.4.1 — Native Quick Menu Overlay
+- [x] Create a separate transparent always-on-top Tauri window for the quick menu
+- [x] Register a system-wide Right Shift shortcut using Tauri's native global-shortcut plugin
+- [x] Persist and apply F8 / F9 alternative shortcut selection
+- [x] Route overlay navigation events back to the main NORA window
+- [ ] Confirm Rust/Tauri compilation with the native overlay implementation
+- [ ] Build fresh Linux Debian and AppImage installers for 0.4.1
+- [ ] Test overlay visibility, focus, dismissal and game layering on Zorin OS / WebKitGTK
+- [ ] Test overlay and shortcut behavior on Windows / WebView2
 
 ## Next milestones
 
-### 0.4 — Profiles and persistence
+### 0.5 — Profiles and persistence
 - [x] Persist profiles instead of using hard-coded examples
 - [x] Create, rename, duplicate and delete profiles
 - [x] Apply, update and reset profiles
 - [x] Import/export profile backups with validation (JSON, 1 MB limit)
 - [ ] Connect profiles to module settings once the module registry exists
 
-### 0.5 — Functional HUD editor
+### 0.6 — Functional HUD editor
 - [x] Draggable HUD elements in the local preview
 - [x] Position and visibility controls
 - [x] Save layout locally
 - [ ] Resolution preview and reset
 - [ ] Accessibility and keyboard-navigation pass
 
-### 0.6 — Accounts and session reliability
+### 0.7 — Accounts and session reliability
 - [x] Add a dedicated Bloxd account manager
 - [x] Keep the legacy default browser session intact
 - [x] Create separate persistent browser data directories for additional accounts
@@ -64,7 +73,7 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Verify multiple sign-ins and switching on Windows/WebView2
 - [ ] Add a safe account-removal flow that also deletes the corresponding browser profile data
 
-### 0.7 — PvP client experience
+### 0.8 — PvP client experience
 - [x] Implement a searchable NORA-owned local quick menu
 - [x] Add configurable Right Shift / F8 / F9 shortcuts and Escape-to-close behavior
 - [ ] Validate shortcut behavior in the native desktop app; the embedded Bloxd webview remains a separate surface
@@ -87,6 +96,6 @@ NORA remains an independent desktop client. Do not add game injection, memory ed
 
 NORA is being developed as a PvP / Bedwars-focused client with its own launcher, visual identity and local tools. Lunar/Feather are references for product polish and navigation density, not assets or code to copy.
 
-The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The NORA quick menu is implemented in [PR #14](https://github.com/therealjaxxon-ui/nora-client/pull/14) as a desktop-window navigation surface. It is not an in-game overlay. Any game-side integration remains separate work and must respect the authorization boundary.
+The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The searchable quick menu and first Linux packaging pipeline are implemented in [PR #14](https://github.com/therealjaxxon-ui/nora-client/pull/14). A separate native always-on-top overlay and global shortcut prototype are developed in the current follow-up branch; both still require native runtime testing. Any game-side integration remains separate work and must respect the authorization boundary.
 
 The mod menu will manage NORA-local features only until Bloxd approves a supported in-game integration method. Texture-pack support will not overwrite Bloxd files or bypass the game's normal controls.

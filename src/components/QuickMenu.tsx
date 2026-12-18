@@ -18,9 +18,9 @@ const entries: { id: Page; label: string; description: string; icon: typeof Game
 
 const shortcutLabel: Record<QuickMenuShortcut, string> = { ShiftRight: "RIGHT SHIFT", F8: "F8", F9: "F9" };
 
-export function QuickMenu({ open, onClose, onNavigate, moduleState, shortcut }: {
+export function QuickMenu({ open, onClose, onNavigate, moduleState, shortcut, overlayMode = false }: {
   open: boolean; onClose: () => void; onNavigate: (page: Page) => void;
-  moduleState: ModuleState; shortcut: QuickMenuShortcut;
+  moduleState: ModuleState; shortcut: QuickMenuShortcut; overlayMode?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const visibleEntries = useMemo(() => entries.filter(entry => {
@@ -44,9 +44,9 @@ export function QuickMenu({ open, onClose, onNavigate, moduleState, shortcut }: 
       <header className="nora-quick-header"><div className="nora-quick-brand"><span className="nora-quick-mark">N</span><span><strong>NORA QUICK MENU</strong><small>YOUR NEXT MOVE, ONE KEY AWAY</small></span></div><button className="nora-quick-close" onClick={onClose} aria-label="Close quick menu"><X size={17}/></button></header>
       <label className="nora-quick-search"><Search size={17}/><input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Search tools and pages..." /><kbd>ESC</kbd></label>
       <div className="nora-quick-section-label">QUICK NAVIGATION</div>
-      <div className="nora-quick-list">{visibleEntries.map(entry => { const Icon = entry.icon; return <button className="nora-quick-entry" key={entry.id} onClick={() => { onNavigate(entry.id); onClose(); }}><span className="nora-quick-entry-icon"><Icon size={17}/></span><span className="nora-quick-entry-copy"><strong>{entry.label}</strong><small>{entry.description}</small></span><span className="nora-quick-arrow">↗</span></button>; })}{visibleEntries.length === 0 && <div className="nora-quick-empty">No matching NORA pages.</div>}</div>
-      <footer className="nora-quick-footer"><span><i/> LOCAL NORA CONTROLS</span><span>OPEN: <b>{shortcutLabel[shortcut]}</b></span></footer>
-      <p className="nora-quick-disclaimer">This menu belongs to the NORA desktop window. It is not an in-game overlay and does not modify Bloxd.</p>
+      <div className="nora-quick-list">{visibleEntries.map(entry => { const Icon = entry.icon; return <button className="nora-quick-entry" key={entry.id} onClick={() => onNavigate(entry.id)}><span className="nora-quick-entry-icon"><Icon size={17}/></span><span className="nora-quick-entry-copy"><strong>{entry.label}</strong><small>{entry.description}</small></span><span className="nora-quick-arrow">↗</span></button>; })}{visibleEntries.length === 0 && <div className="nora-quick-empty">No matching NORA pages.</div>}</div>
+      <footer className="nora-quick-footer"><span><i/> {overlayMode ? "NATIVE OVERLAY CONTROLS" : "LOCAL NORA CONTROLS"}</span><span>OPEN: <b>{shortcutLabel[shortcut]}</b></span></footer>
+      <p className="nora-quick-disclaimer">{overlayMode ? "NORA overlay window · Bloxd game code remains unmodified." : "This menu belongs to the NORA desktop window. It is not an in-game overlay and does not modify Bloxd."}</p>
     </section>
   </div>;
 }

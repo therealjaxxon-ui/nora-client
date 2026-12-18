@@ -4,7 +4,7 @@ NORA CLIENT is an independent Tauri 2 desktop PvP client for Windows and Linux, 
 
 NORA is an independent project and is not affiliated with or endorsed by Bloxd LTD.
 
-## Current scope (0.4.0)
+## Current scope (0.4.1)
 
 - NORA's signature purple-and-black visual identity, with electric-purple accents across the desktop shell and game launcher
 - Redesigned NORA launcher with a featured Bedwars launch panel, eight game-mode cards, setup shortcuts and active-account context
@@ -13,8 +13,9 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 - Multi-account manager with separately stored Bloxd browser sessions and one-click switching
 - NORA Module Center with searchable categories, enable/disable controls and per-module settings
 - Persistent module registry for Crosshair Studio, HUD Studio, Cosmetics Preview and Local Profiles
-- Searchable NORA quick menu with configurable Right Shift, F8 or F9 shortcut while the NORA desktop webview has focus
-- Escape-to-close, click-outside-to-close, live search and disabled-module filtering in the quick menu
+- Searchable NORA quick menu with configurable system-wide Right Shift, F8 or F9 shortcut
+- Separate transparent, always-on-top native overlay window designed to appear over the Bloxd session
+- Escape-to-close, click-outside-to-close, live search and disabled-module filtering in the overlay
 - Linux Debian and AppImage packaging through GitHub Actions
 - Local profile manager with create, rename, duplicate, delete, activate, reset, JSON import and export
 - Crosshair Studio with configurable local previews and saved presets
@@ -36,13 +37,14 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 - **0.1.8** - Added local multi-account management, separate persistent browser data directories for additional Bloxd accounts, account labels and account switching. The existing default session is retained.
 - **0.2.0** - Introduced NORA's purple and black visual identity, redesigned the desktop navigation and rebuilt the game launcher around a featured Bedwars panel, game-mode library, setup shortcuts and active-account context.
 - **0.3.0** - Added NORA Core's typed module registry, persistent module states, searchable Module Center, category filters, enable/disable controls and per-module settings connected to the local tools.
-- **0.4.0** - Added the searchable NORA quick menu, configurable shortcuts, keyboard dismissal, module-aware navigation and Linux installer packaging. The quick menu is a desktop-window feature, not an in-game overlay.
+- **0.4.0** - Added the searchable NORA quick menu, configurable shortcuts, keyboard dismissal, module-aware navigation and Linux installer packaging.
+- **0.4.1** - Added a native always-on-top overlay window and system-wide Right Shift / F8 / F9 shortcut registration. Native overlay behavior still requires hands-on validation on Linux/WebKitGTK and Windows/WebView2.
 
 ## Bloxd integration boundary
 
 The embedded view loads the public Bloxd website directly at a selected, documented game route. Bloxd's own website handles sign-in, verification, gameplay, purchases, cookies and account data. NORA stores only local account labels and uses separate browser data directories so users can switch between sessions. NORA does not collect Bloxd credentials or inspect, inject into, automate, alter or reverse-engineer the game.
 
-NORA's module registry manages Crosshair Studio, HUD Studio, profiles and cosmetic previews as local companion features. They do not currently change the in-game crosshair, draw an in-game overlay, modify skins or provide gameplay automation. The game library is a custom NORA launcher, not a modified Bloxd client.
+NORA's module registry manages Crosshair Studio, HUD Studio, profiles and cosmetic previews as local companion features. They do not currently change the in-game crosshair, modify skins or provide gameplay automation. The NORA quick menu is a separate desktop overlay window; it does not inject into or alter Bloxd's game renderer. The game library is a custom NORA launcher, not a modified Bloxd client.
 
 The child-webview creation API is currently marked unstable by Tauri. This integration must be tested on both Linux/WebKitGTK and Windows/WebView2 before being treated as production-ready.
 
