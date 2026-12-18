@@ -1,5 +1,5 @@
-import type { Preferences } from "../types";
-import { Check, Monitor, Moon, Palette, SlidersHorizontal } from "lucide-react";
+import type { Preferences, QuickMenuShortcut } from "../types";
+import { Check, Keyboard, Monitor, Moon, Palette, SlidersHorizontal } from "lucide-react";
 
 export function Settings({ preferences, update }: { preferences: Preferences; update: (next: Preferences) => void }) {
   const set = <K extends keyof Preferences>(key: K, value: Preferences[K]) => update({ ...preferences, [key]: value });
@@ -8,7 +8,7 @@ export function Settings({ preferences, update }: { preferences: Preferences; up
     <section className="settings-panel">
       <div className="panel-heading"><div className="panel-icon"><Palette size={18}/></div><div><h3>Appearance</h3><p>Choose the look and feel of NORA.</p></div></div>
       <div className="setting-row"><div><strong>Accent colour</strong><small>Set the highlight colour used throughout the interface.</small></div><div className="swatch-group">
-        {(["purple", "violet", "blue"] as const).map(c => <button key={c} className={`swatch ${c} ${preferences.accent === c ? "selected" : ""}`} onClick={() => set("accent", c)} aria-label={`${c} accent`}>{preferences.accent === c && <Check size={14}/>}</button>)}
+        {(["purple", "violet", "blue"] as const).map(c => <button key={c} className={"swatch " + c + (preferences.accent === c ? " selected" : "")} onClick={() => set("accent", c)} aria-label={c + " accent"}>{preferences.accent === c && <Check size={14}/>}</button>)}
       </div></div>
       <div className="setting-row"><div><strong>Compact mode</strong><small>Reduce spacing across panels and navigation.</small></div><Toggle checked={preferences.compactMode} onChange={v => set("compactMode", v)}/></div>
       <div className="setting-row"><div><strong>Interface animations</strong><small>Enable subtle transitions and motion effects.</small></div><Toggle checked={preferences.animations} onChange={v => set("animations", v)}/></div>
@@ -17,10 +17,15 @@ export function Settings({ preferences, update }: { preferences: Preferences; up
       <div className="panel-heading"><div className="panel-icon"><SlidersHorizontal size={18}/></div><div><h3>Experience</h3><p>Control what appears when NORA starts.</p></div></div>
       <div className="setting-row"><div><strong>Show welcome panel</strong><small>Display the introduction on the Overview page.</small></div><Toggle checked={preferences.showWelcome} onChange={v => set("showWelcome", v)}/></div>
     </section>
+    <section className="settings-panel">
+      <div className="panel-heading"><div className="panel-icon"><Keyboard size={18}/></div><div><h3>Keyboard shortcuts</h3><p>Open the NORA quick menu from anywhere in the NORA window.</p></div></div>
+      <div className="setting-row"><div><strong>Quick menu shortcut</strong><small>Press Escape to close the menu. Shortcuts pause while typing.</small></div><select className="nora-shortcut-select" value={preferences.quickMenuShortcut} onChange={event => set("quickMenuShortcut", event.target.value as QuickMenuShortcut)}><option value="ShiftRight">Right Shift</option><option value="F8">F8</option><option value="F9">F9</option></select></div>
+      <div className="nora-shortcut-note">The shortcut works while the NORA desktop window is focused. It does not appear over the separate Bloxd webview.</div>
+    </section>
     <section className="settings-panel disabled-panel"><div className="panel-heading"><div className="panel-icon"><Monitor size={18}/></div><div><h3>Game integration</h3><p>Not available in this build.</p></div></div><div className="locked-note"><Moon size={16}/><span>Bloxd integration is deliberately disabled pending written permission. This build does not connect to or modify the game.</span><b>DISABLED</b></div></section>
   </div>;
 }
 
 function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
-  return <button className={`toggle ${checked ? "on" : ""}`} role="switch" aria-checked={checked} onClick={() => onChange(!checked)}><span/></button>;
+  return <button className={"toggle " + (checked ? "on" : "")} role="switch" aria-checked={checked} onClick={() => onChange(!checked)}><span/></button>;
 }

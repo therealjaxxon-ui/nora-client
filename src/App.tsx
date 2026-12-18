@@ -90,7 +90,7 @@ export default function App() {
     setPage("bloxd");
   };
 
-  return <Shell page={page} setPage={setPage} activeAccountName={activeAccount.name} moduleState={moduleState}>
+  return <Shell page={page} setPage={setPage} activeAccountName={activeAccount.name} moduleState={moduleState} quickMenuShortcut={preferences.quickMenuShortcut}>
     {page === "launcher" && <GameLauncher onLaunch={launchGame} onTool={setPage} accountName={activeAccount.name}/>}
     {page === "bloxd" && <BloxdGame key={`${selectedGame.route}:${activeAccount.id}`} path={selectedGame.route} mode={selectedGame.mode} accountId={activeAccount.id} accountName={activeAccount.name} onBack={() => setPage("launcher")}/>}
     {page === "accounts" && <Accounts accounts={accountData.accounts} activeAccountId={accountData.activeAccountId} onAdd={addAccount} onRename={renameAccount} onLaunch={launchAccount}/>}

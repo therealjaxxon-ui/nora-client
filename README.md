@@ -4,18 +4,18 @@ NORA CLIENT is an independent Tauri 2 desktop PvP client for Windows and Linux, 
 
 NORA is an independent project and is not affiliated with or endorsed by Bloxd LTD.
 
-## Current scope (0.3.0)
+## Current scope (0.4.0)
 
 - NORA's signature purple-and-black visual identity, with electric-purple accents across the desktop shell and game launcher
 - Redesigned NORA launcher with a featured Bedwars launch panel, eight game-mode cards, setup shortcuts and active-account context
 - Custom NORA game library with eight curated launch routes: Bedwars, Lucky Bedwars, Skywars, Survival, One Block, Skyblock, Creative and Bloxd SMP
 - Native Tauri child webview opens the selected public Bloxd route inside the NORA desktop window
 - Multi-account manager with separately stored Bloxd browser sessions and one-click switching
-- Existing default Bloxd session is preserved when upgrading; additional accounts use separate webview data directories
 - NORA Module Center with searchable categories, enable/disable controls and per-module settings
 - Persistent module registry for Crosshair Studio, HUD Studio, Cosmetics Preview and Local Profiles
-- Module settings wired into the tools: crosshair preview grid, HUD grid snapping, cosmetic preview lighting and profile deletion confirmation
-- Separate NORA navigation for Play, Active Session, Accounts, Module Center, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings
+- Searchable NORA quick menu with configurable Right Shift, F8 or F9 shortcut while the NORA desktop webview has focus
+- Escape-to-close, click-outside-to-close, live search and disabled-module filtering in the quick menu
+- Linux Debian and AppImage packaging through GitHub Actions
 - Local profile manager with create, rename, duplicate, delete, activate, reset, JSON import and export
 - Crosshair Studio with configurable local previews and saved presets
 - Draggable HUD Studio preview with adjustable positions, visibility toggles and local layout persistence
@@ -28,7 +28,7 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 - **0.1.0** - Initial desktop foundation: dark-purple UI, Overview, HUD Studio, Cosmetics, Profiles and Settings screens, local settings persistence, and local-only previews.
 - **0.1.1** - Added Crosshair Studio with configurable local previews and saved presets.
 - **0.1.2** - Added the first main menu dashboard draft with quick navigation, tool-status labels and a project-progress snapshot.
-- **0.1.3** - Replaced the hard-coded Profiles prototype with persistent local profile management. Profiles can be created, renamed, duplicated, activated, updated from current preferences, reset and deleted.
+- **0.1.3** - Replaced the hard-coded Profiles prototype with persistent local profile management. Profiles can be created, renamed, duplicated, activated, updated, reset and deleted.
 - **0.1.4** - Made HUD Studio interactive: drag sample elements on the preview canvas, adjust positions with sliders, toggle visibility and save the layout locally.
 - **0.1.5** - Added validated JSON import and export for local profiles, including duplicate-name handling and a 1 MB import size limit.
 - **0.1.6** - Embedded the unmodified public Bloxd.io website in a native Tauri child webview and introduced the first desktop game session.
@@ -36,6 +36,7 @@ NORA is an independent project and is not affiliated with or endorsed by Bloxd L
 - **0.1.8** - Added local multi-account management, separate persistent browser data directories for additional Bloxd accounts, account labels and account switching. The existing default session is retained.
 - **0.2.0** - Introduced NORA's purple and black visual identity, redesigned the desktop navigation and rebuilt the game launcher around a featured Bedwars panel, game-mode library, setup shortcuts and active-account context.
 - **0.3.0** - Added NORA Core's typed module registry, persistent module states, searchable Module Center, category filters, enable/disable controls and per-module settings connected to the local tools.
+- **0.4.0** - Added the searchable NORA quick menu, configurable shortcuts, keyboard dismissal, module-aware navigation and Linux installer packaging. The quick menu is a desktop-window feature, not an in-game overlay.
 
 ## Bloxd integration boundary
 
@@ -45,7 +46,7 @@ NORA's module registry manages Crosshair Studio, HUD Studio, profiles and cosmet
 
 The child-webview creation API is currently marked unstable by Tauri. This integration must be tested on both Linux/WebKitGTK and Windows/WebView2 before being treated as production-ready.
 
-**Permission and distribution:** This is an experimental independent client. Do not distribute it or imply an official partnership. Written permission from Bloxd LTD must be obtained before public release of an integrated/modified client, and any requested changes from Bloxd must be respected. The current integration is limited to opening the public website and its game routes without changing the game's code.
+**Permission and distribution:** This is an experimental independent client. Do not distribute it or imply an official partnership. Written permission from Bloxd LTD must be obtained before public release of an integrated/modified client, and any requested changes from Bloxd must be respected. The current integration is limited to opening the public website and its game routes without modifying the game's code.
 
 ## Project tracking
 

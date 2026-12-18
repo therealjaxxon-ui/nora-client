@@ -17,15 +17,27 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Manually verify layout and native session behavior on Linux/WebKitGTK
 - [ ] Manually verify layout and native session behavior on Windows/WebView2
 
-## Current milestone: 0.3.0 — NORA Core and Module System
+## Completed milestone: 0.3.0 — NORA Core and Module System
 - [x] Define a typed module manifest and lifecycle for NORA-owned local features
 - [x] Build a persistent module registry using the existing local Tauri Store
 - [x] Add a searchable Module Center with category filters
 - [x] Add persistent enable/disable controls and per-module settings
 - [x] Connect module state to navigation and guard disabled tools
 - [x] Wire settings into Crosshair Studio, HUD Studio, Cosmetics Preview and Local Profiles
-- [ ] Run frontend build and Rust/Tauri compile checks for this milestone
+- [x] Frontend typecheck and production build passed on the 0.3.0 branch
+- [x] Rust/Tauri compile check passed on the 0.3.0 branch
 - [ ] Manually verify module persistence and navigation in the native desktop app
+
+## Current milestone: 0.4.0 — Quick Menu and Linux Packaging
+- [x] Add a searchable NORA quick menu with purple/black styling
+- [x] Add configurable Right Shift, F8 and F9 shortcuts while the NORA parent webview has focus
+- [x] Add Escape-to-close, click-outside-to-close and disabled-module filtering
+- [x] Correct package, Rust and Tauri version metadata to 0.4.0
+- [x] Add Linux Debian and AppImage packaging workflow
+- [x] Frontend typecheck and production build passed for the 0.4.0 metadata commit
+- [ ] Confirm Rust/Tauri compile and Linux package jobs for the 0.4.0 metadata commit
+- [ ] Manually install and test on Zorin OS / WebKitGTK
+- [ ] Implement and validate a native always-on-top overlay with a global shortcut so the menu can appear over the embedded Bloxd session
 
 ## Next milestones
 
@@ -53,8 +65,9 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Add a safe account-removal flow that also deletes the corresponding browser profile data
 
 ### 0.7 — PvP client experience
-- [ ] Implement a NORA-owned local quick menu with safe keyboard shortcuts
-- [ ] Add configurable keybinds and Escape-to-close behavior
+- [x] Implement a searchable NORA-owned local quick menu
+- [x] Add configurable Right Shift / F8 / F9 shortcuts and Escape-to-close behavior
+- [ ] Validate shortcut behavior in the native desktop app; the embedded Bloxd webview remains a separate surface
 - [ ] Make the PvP / Bedwars setup the primary local profile preset
 - [ ] Research an existing texture pack; verify source, licence and compatibility before recommending or packaging it
 - [ ] Design an approved game integration proposal for Bloxd
@@ -74,6 +87,6 @@ NORA remains an independent desktop client. Do not add game injection, memory ed
 
 NORA is being developed as a PvP / Bedwars-focused client with its own launcher, visual identity and local tools. Lunar/Feather are references for product polish and navigation density, not assets or code to copy.
 
-The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The Right Shift menu and any game-side integration remain separate work and must respect the authorization boundary.
+The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The NORA quick menu is implemented in [PR #14](https://github.com/therealjaxxon-ui/nora-client/pull/14) as a desktop-window navigation surface. It is not an in-game overlay. Any game-side integration remains separate work and must respect the authorization boundary.
 
 The mod menu will manage NORA-local features only until Bloxd approves a supported in-game integration method. Texture-pack support will not overwrite Bloxd files or bypass the game's normal controls.
