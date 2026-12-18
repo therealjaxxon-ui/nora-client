@@ -6,7 +6,7 @@ import "./Modules.css";
 const categoryFilters: Array<"All" | ModuleCategory> = ["All", "PvP", "Interface", "Identity", "Organization"];
 const moduleIcons = { "crosshair-studio": Crosshair, "hud-studio": Layers3, "cosmetics-preview": Palette, "local-profiles": Users };
 
-export function Modules({ state, onChange }: { state: ModuleState; onChange: (next: ModuleState) => void }) {
+export function Modules({ state, onChange, loaded }: { state: ModuleState; onChange: (next: ModuleState) => void; loaded: boolean }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | ModuleCategory>("All");
   const filtered = useMemo(() => {
@@ -23,6 +23,8 @@ export function Modules({ state, onChange }: { state: ModuleState; onChange: (ne
     ...state,
     [moduleId]: { ...state[moduleId], settings: { ...state[moduleId].settings, [settingId]: !state[moduleId].settings[settingId] } }
   });
+
+  if (!loaded) return <div className="page-stack modules-page"><div className="page-heading"><div className="eyebrow">NORA CORE</div><h1>Module <span>Center</span></h1><p>Loading your saved module configuration…</p></div></div>;
 
   return <div className="page-stack modules-page">
     <div className="page-heading modules-heading"><div className="eyebrow"><span className="modules-eyebrow-dot"/> NORA CORE</div><h1>Module <span>Center</span></h1><p>Manage the tools that make NORA yours. Every module here runs locally in the desktop app.</p></div>
