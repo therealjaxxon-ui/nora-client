@@ -1,18 +1,22 @@
 # NORA CLIENT
 
-NORA CLIENT is an independent Tauri 2 desktop bloxd.io client foundation for Windows and Linux.
+NORA CLIENT is an independent Tauri 2 desktop client for Windows and Linux, built around the public Bloxd.io website and local PvP companion tools.
 
-## Current scope (0.1.5)
+NORA is an independent project and is not affiliated with or endorsed by Bloxd LTD.
 
-- Premium dark-purple desktop UI
-- Main menu dashboard with quick navigation, tool statuses and project progress
+## Current scope (0.1.6)
+
+- Premium dark-purple desktop interface
+- **Play Bloxd:** loads the unmodified public `https://bloxd.io` website in a native Tauri child webview inside the NORA window
+- The game view is the default screen when NORA launches
+- Dedicated NORA navigation alongside the embedded game
+- Main menu dashboard with quick navigation and project status
 - Local profile manager with create, rename, duplicate, delete, activate, reset, JSON import and export
-- Overview, Crosshair Studio, HUD Studio, Cosmetics, Profiles and Settings screens
-- Local settings persistence using the Tauri Store plugin
-- Crosshair Studio with live local preview, styles, colour, size, thickness, gap, opacity, outline and saved presets
+- Crosshair Studio with configurable local previews and saved presets
+- Draggable HUD Studio preview with adjustable positions, visibility toggles and local layout persistence
 - Local-only cosmetic concept preview
-- Draggable HUD preview elements with adjustable positions, visibility toggles and local layout persistence
-- No Bloxd integration
+- Local settings persistence using the Tauri Store plugin
+- No game-code modification, injection, memory editing, traffic interception, or automated gameplay
 
 ## Updates
 
@@ -22,12 +26,17 @@ NORA CLIENT is an independent Tauri 2 desktop bloxd.io client foundation for Win
 - **0.1.3** - Replaced the hard-coded Profiles prototype with persistent local profile management. Profiles can be created, renamed, duplicated, activated, updated from current preferences, reset and deleted.
 - **0.1.4** - Made HUD Studio interactive: drag sample elements on the preview canvas, adjust positions with sliders, toggle visibility and save the layout locally.
 - **0.1.5** - Added validated JSON import and export for local profiles, including duplicate-name handling and a 1 MB import size limit.
+- **0.1.6** - Embedded the unmodified public Bloxd.io website in a native Tauri child webview, made Play Bloxd the default workspace and updated the product navigation around the real game session.
 
-## Important integration boundary
+## Bloxd integration boundary
 
-NORA CLIENT is a standalone desktop application. It does not inject into, modify, automate, intercept, or communicate with Bloxd.io. It does not collect Bloxd credentials. Game integration remains disabled unless written authorization is obtained and a permitted technical approach is documented.
+The embedded view loads the public Bloxd website directly. Bloxd's own website handles sign-in, verification, gameplay, purchases, cookies and account data. NORA does not collect Bloxd credentials or inspect, inject into, automate, alter or reverse-engineer the game.
 
-Crosshair Studio saves a local preview configuration; it does not change the crosshair inside Bloxd. HUD Studio is a standalone layout mockup; it does not create an in-game overlay. Cosmetics are local previews, not Bloxd skins, and are not uploaded or shared.
+NORA's Crosshair Studio, HUD Studio, profiles and cosmetic previews remain local companion features. They do not currently change the in-game crosshair, draw an in-game overlay, modify skins or provide gameplay automation.
+
+The child-webview creation API is currently marked unstable by Tauri. This integration must be tested on both Linux/WebKitGTK and Windows/WebView2 before being treated as production-ready.
+
+**Permission and distribution:** This is an experimental independent wrapper. Do not distribute it or imply an official partnership. Written permission from Bloxd LTD must be obtained before public release of the integrated client, and any requested changes from Bloxd must be respected. The current Bloxd Terms of Service prohibit reverse engineering and unauthorized tools that change gameplay or provide an unfair advantage; NORA's current embedded view is limited to loading the unmodified public website.
 
 ## Project tracking
 
@@ -37,7 +46,7 @@ Crosshair Studio saves a local preview configuration; it does not change the cro
 - [Pull requests and code review](https://github.com/therealjaxxon-ui/nora-client/pulls)
 - [Automated CI checks](https://github.com/therealjaxxon-ui/nora-client/actions)
 
-Every user-visible feature update should be recorded in **Current scope** and added as a new version entry under **Updates**. Keep the version sequence increasing for each feature update, including small additions. Do not count documentation-only edits, typo fixes or internal maintenance as feature versions unless they change the user-facing product.
+Every user-visible feature update should be recorded in **Current scope** and added as a new version entry under **Updates**. Keep the version sequence increasing for each feature update. Do not count documentation-only edits, typo fixes or internal maintenance as feature versions unless they change the user-facing product.
 
 ## Requirements
 
@@ -87,6 +96,8 @@ From the project root:
 npm ci
 npm run tauri dev
 ```
+
+The embedded Bloxd session requires the Tauri desktop runtime; a normal browser preview cannot create the native child webview.
 
 ## Build installers
 
