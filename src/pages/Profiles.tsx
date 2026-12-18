@@ -164,6 +164,7 @@ export function Profiles({ preferences, updatePreferences, confirmDelete = true 
 
   const deleteProfile = () => {
     if (!activeProfile || data.profiles.length <= 1) return;
+    if (confirmDelete && !window.confirm(`Delete the profile “${activeProfile.name}”? This cannot be undone.`)) return;
     const remaining = data.profiles.filter(profile => profile.id !== activeProfile.id);
     const next = remaining[0];
     setData({ profiles: remaining, activeProfileId: next.id });
