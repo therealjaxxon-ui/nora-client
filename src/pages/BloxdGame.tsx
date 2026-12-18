@@ -3,15 +3,43 @@ import { isTauri } from "@tauri-apps/api/core";
 import { LogicalPosition, LogicalSize } from "@tauri-apps/api/dpi";
 import { Webview } from "@tauri-apps/api/webview";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { ExternalLink, Gamepad2, ShieldCheck, Wifi } from "lucide-react";
+import { ArrowLeft, ExternalLink, Gamepad2, ShieldCheck, Wifi } from "lucide-react";
+import type { GameMode } from "./GameLauncher";
 import "./BloxdGame.css";
 
 type SessionState = "starting" | "ready" | "error" | "browser";
 
-export function BloxdGame() {
+const approvedRoutes: Record<GameMode, string> = {
+  bedwars: "/game/bedwars",
+  luckyBedwars: "/game/luckyBedwars",
+  skywars: "/game/skywars",
+  survival: "/game/survival",
+  oneBlock: "/game/oneBlock",
+  creative: "/game/creative",
+  skyblock: "/game/skyblock",
+  smp: "/game/smp"
+};
+
+const modeNames: Record<GameMode, string> = {
+  bedwars: "Bedwars",
+  luckyBedwars: "Lucky Bedwars",
+  skywars: "Skywars",
+  survival: "Survival",
+  oneBlock: "One Block",
+  creative: "Creative",
+  skyblock: "Skyblock",
+  smp: "Bloxd SMP"
+};
+
+export function BloxdGame({ path, mode, onBack }: {
+  path: string;
+  mode: GameMode;
+  onBack: () => void;
+}) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<SessionState>("starting");
   const [error, setError] = useState("");
+  const safePath = approvedRoutes[mode] === path ? path : approvedRoutes.bedwars;
 
   useEffect(() => {
     if (!isTauri()) {
@@ -54,7 +82,7 @@ export function BloxdGame() {
 
       try {
         child = new Webview(getCurrentWindow(), "bloxd-session", {
-          url: "https://bloxd.io",
+          url: `https://bloxd.io${safePath}`,
           x: rect.left,
           y: rect.top,
           width: rect.width,
@@ -88,15 +116,16 @@ export function BloxdGame() {
       window.removeEventListener("resize", placeWebview);
       if (child) void child.close().catch(() => undefined);
     };
-  }, []);
+  }, [safePath]);
 
   return (
     <section className="bloxd-page">
       <div className="bloxd-heading">
         <div>
-          <div className="eyebrow"><Gamepad2 size={13} /> NORA PLAY</div>
-          <h1>Bloxd<span>.io</span></h1>
-          <p>The real game, running inside the NORA desktop window.</p>
+          <button className="bloxd-back-button" onClick={onBack}><ArrowLeft size={14}/> GAME LIBRARY</button>
+          <div className="eyebrow"><Gamepad2 size={13} /> NORA GAME SESSION</div>
+          <h1>{modeNames[mode]}<span> / BLOXD</span></h1>
+          <p>Launching the official game mode inside NORA.</p>
         </div>
         <div className="bloxd-session-status">
           <span className={`bloxd-state-dot ${state}`} />
@@ -113,8 +142,8 @@ export function BloxdGame() {
         <div ref={hostRef} className="bloxd-webview-host">
           {state !== "ready" && (
             <div className="bloxd-placeholder">
-              {state === "starting" && <><div className="bloxd-loader" /><strong>Connecting to Bloxd.io</strong><p>Loading the official website in its own desktop webview…</p></>}
-              {state === "browser" && <><ExternalLink size={25} /><strong>Run NORA as a desktop app</strong><p>The embedded game uses Tauri's native child webview and is not available in a normal browser preview.</p><a href="https://bloxd.io" target="_blank" rel="noreferrer">Open Bloxd.io in this browser <ExternalLink size={13}/></a></>}
+              {state === "starting" && <><div className="bloxd-loader" /><strong>Launching {modeNames[mode]}</strong><p>Opening the official Bloxd game route in its own desktop webview…</p></>}
+              {state === "browser" && <><ExternalLink size={25} /><strong>Run NORA as a desktop app</strong><p>The embedded game uses Tauri's native child webview and is not available in a normal browser preview.</p><a href={`https://bloxd.io${safePath}`} target="_blank" rel="noreferrer">Open {modeNames[mode]} in this browser <ExternalLink size={13}/></a></>}
               {state === "error" && <><ShieldCheck size={25} /><strong>Bloxd could not be loaded</strong><p>{error || "The embedded session failed to start."}</p><button className="bloxd-retry" onClick={() => window.location.reload()}>Restart NORA</button></>}
             </div>
           )}
@@ -123,7 +152,7 @@ export function BloxdGame() {
 
       <div className="bloxd-footnote">
         <ShieldCheck size={14} />
-        <span>NORA loads the public Bloxd website without modifying its game code. Sign-in, verification, purchases and gameplay remain entirely under Bloxd's control.</span>
+        <span>NORA opens an audited public Bloxd game route. Bloxd controls sign-in, verification, purchases and gameplay; NORA does not alter game code or automate play.</span>
       </div>
     </section>
   );
