@@ -31,15 +31,19 @@ const modeNames: Record<GameMode, string> = {
   smp: "Bloxd SMP"
 };
 
-export function BloxdGame({ path, mode, onBack }: {
+export function BloxdGame({ path, mode, accountId, accountName, onBack }: {
   path: string;
   mode: GameMode;
+  accountId: string;
+  accountName: string;
   onBack: () => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<SessionState>("starting");
   const [error, setError] = useState("");
   const safePath = approvedRoutes[mode] === path ? path : approvedRoutes.bedwars;
+  const safeAccountId = /^[a-z0-9-]{1,64}$/.test(accountId) ? accountId : "default";
+  const accountDataDirectory = safeAccountId === "default" ? undefined : `bloxd-accounts/${safeAccountId}`;
 
   useEffect(() => {
     if (!isTauri()) {
@@ -86,7 +90,8 @@ export function BloxdGame({ path, mode, onBack }: {
           x: rect.left,
           y: rect.top,
           width: rect.width,
-          height: rect.height
+          height: rect.height,
+          ...(accountDataDirectory ? { dataDirectory: accountDataDirectory } : {})
         });
 
         child.once("tauri://created", () => {
@@ -116,7 +121,7 @@ export function BloxdGame({ path, mode, onBack }: {
       window.removeEventListener("resize", placeWebview);
       if (child) void child.close().catch(() => undefined);
     };
-  }, [safePath]);
+  }, [safePath, accountDataDirectory]);
 
   return (
     <section className="bloxd-page">
@@ -125,7 +130,7 @@ export function BloxdGame({ path, mode, onBack }: {
           <button className="bloxd-back-button" onClick={onBack}><ArrowLeft size={14}/> GAME LIBRARY</button>
           <div className="eyebrow"><Gamepad2 size={13} /> NORA GAME SESSION</div>
           <h1>{modeNames[mode]}<span> / BLOXD</span></h1>
-          <p>Launching the official game mode inside NORA.</p>
+          <p>Playing as <strong>{accountName}</strong> · this account has its own browser session.</p>
         </div>
         <div className="bloxd-session-status">
           <span className={`bloxd-state-dot ${state}`} />
@@ -135,14 +140,14 @@ export function BloxdGame({ path, mode, onBack }: {
 
       <div className="bloxd-toolbar">
         <div className="bloxd-origin"><span className="bloxd-origin-lock">●</span><span>bloxd.io</span><span className="bloxd-origin-note">OFFICIAL WEBSITE</span></div>
-        <div className="bloxd-toolbar-note"><Wifi size={13} /> Your Bloxd account stays with Bloxd</div>
+        <div className="bloxd-toolbar-note"><Wifi size={13} /> Account: {accountName}</div>
       </div>
 
       <div className="bloxd-webview-frame">
         <div ref={hostRef} className="bloxd-webview-host">
           {state !== "ready" && (
             <div className="bloxd-placeholder">
-              {state === "starting" && <><div className="bloxd-loader" /><strong>Launching {modeNames[mode]}</strong><p>Opening the official Bloxd game route in its own desktop webview…</p></>}
+              {state === "starting" && <><div className="bloxd-loader" /><strong>Launching {modeNames[mode]}</strong><p>Opening Bloxd with the saved browser session for {accountName}…</p></>}
               {state === "browser" && <><ExternalLink size={25} /><strong>Run NORA as a desktop app</strong><p>The embedded game uses Tauri's native child webview and is not available in a normal browser preview.</p><a href={`https://bloxd.io${safePath}`} target="_blank" rel="noreferrer">Open {modeNames[mode]} in this browser <ExternalLink size={13}/></a></>}
               {state === "error" && <><ShieldCheck size={25} /><strong>Bloxd could not be loaded</strong><p>{error || "The embedded session failed to start."}</p><button className="bloxd-retry" onClick={() => window.location.reload()}>Restart NORA</button></>}
             </div>
@@ -152,7 +157,7 @@ export function BloxdGame({ path, mode, onBack }: {
 
       <div className="bloxd-footnote">
         <ShieldCheck size={14} />
-        <span>NORA opens an audited public Bloxd game route. Bloxd controls sign-in, verification, purchases and gameplay; NORA does not alter game code or automate play.</span>
+        <span>Bloxd handles authentication and gameplay. Each NORA account uses its own browser data directory; passwords are never stored by NORA.</span>
       </div>
     </section>
   );

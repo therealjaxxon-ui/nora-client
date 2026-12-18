@@ -1,6 +1,6 @@
 [package]
 name = "nora-client"
-version = "0.1.7"
+version = "0.1.8"
 description = "NORA CLIENT"
 authors = ["Jaxxon"]
 edition = "2021"

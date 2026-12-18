@@ -54,7 +54,7 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Research an existing texture pack; verify source, licence and compatibility before recommending or packaging it
 - [ ] Design an approved game integration proposal for Bloxd
 
-## Non-negotiable boundary
+\n### 0.9 — Multi-account management\n- [x] Add a dedicated Bloxd account manager\n- [x] Keep the legacy default browser session intact\n- [x] Create separate persistent browser data directories for additional accounts\n- [x] Switch the active Bloxd session from the account manager\n- [x] Keep authentication on the official Bloxd sign-in page; do not collect passwords\n- [ ] Verify multiple sign-ins and switching on Linux/WebKitGTK\n- [ ] Verify multiple sign-ins and switching on Windows/WebView2\n- [ ] Add a safe account-removal flow that also deletes the corresponding browser profile data\n\n## Non-negotiable boundary
 
 NORA remains an independent desktop client. Do not add game injection, memory editing, traffic interception, CAPTCHA bypass, credential collection, or automated gameplay. Any deeper changes to Bloxd's client, code, assets, or runtime behavior require written authorization and a reviewed, permitted technical design. Until then, the game session loads the public Bloxd website at documented routes without modifying it.
 
@@ -69,6 +69,6 @@ NORA remains an independent desktop client. Do not add game injection, memory ed
 
 NORA is being developed as a PvP / Bedwars-focused client with its own launcher, visual identity and local tools. Lunar/Feather are references for product polish and navigation density, not assets or code to copy.
 
-The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). The Right Shift menu and any game-side integration remain separate work and must respect the authorization boundary.
+The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The Right Shift menu and any game-side integration remain separate work and must respect the authorization boundary.
 
 The mod menu will manage NORA-local features only until Bloxd approves a supported in-game integration method. Texture-pack support will not overwrite Bloxd files or bypass the game's normal controls.

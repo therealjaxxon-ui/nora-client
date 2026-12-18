@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import {
-  ChevronDown, CircleHelp, Crosshair, Gamepad2, LayoutDashboard, Palette, Settings2, ShieldCheck, UserRound
+  ChevronDown, CircleHelp, Crosshair, Gamepad2, LayoutDashboard, Palette, Settings2, ShieldCheck, UserRound, Users
 } from "lucide-react";
 import type { Page } from "../types";
 
 const navItems: { id: Page; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "launcher", label: "Game Library", icon: LayoutDashboard },
   { id: "bloxd", label: "Game Session", icon: Gamepad2 },
+  { id: "accounts", label: "Accounts", icon: Users },
   { id: "crosshair", label: "Crosshair Studio", icon: Crosshair },
   { id: "hud", label: "HUD Studio", icon: Gamepad2 },
   { id: "cosmetics", label: "Cosmetics", icon: Palette },
@@ -14,8 +15,8 @@ const navItems: { id: Page; label: string; icon: typeof LayoutDashboard }[] = [
 ];
 
 export function Shell({
-  page, setPage, children
-}: { page: Page; setPage: (page: Page) => void; children: ReactNode }) {
+  page, setPage, children, activeAccountName
+}: { page: Page; setPage: (page: Page) => void; children: ReactNode; activeAccountName: string }) {
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -25,7 +26,7 @@ export function Shell({
         </div>
         <div className="nav-label">PLAY</div>
         <nav>
-          {navItems.slice(0, 2).map(item => {
+          {navItems.slice(0, 3).map(item => {
             const Icon = item.icon;
             return <button key={item.id} className={`nav-item ${page === item.id ? "active" : ""}`} onClick={() => setPage(item.id)}>
               <Icon size={17} strokeWidth={1.8} /><span>{item.label}</span>
@@ -35,7 +36,7 @@ export function Shell({
         </nav>
         <div className="nav-label">NORA TOOLS</div>
         <nav>
-          {navItems.slice(2).map(item => {
+          {navItems.slice(3).map(item => {
             const Icon = item.icon;
             return <button key={item.id} className={`nav-item ${page === item.id ? "active" : ""}`} onClick={() => setPage(item.id)}>
               <Icon size={17} strokeWidth={1.8} /><span>{item.label}</span>
@@ -52,11 +53,11 @@ export function Shell({
             <div className="sidebar-card-icon"><ShieldCheck size={17}/></div>
             <div><strong>Official game session</strong><small>Bloxd website · unmodified</small></div>
           </div>
-          <div className="user-row">
-            <div className="avatar">N</div>
-            <div className="user-meta"><strong>Local profile</strong><small>Not signed in to NORA</small></div>
+          <button className="user-row account-switch-shortcut" onClick={() => setPage("accounts")} title="Manage Bloxd accounts">
+            <div className="avatar">{activeAccountName.slice(0, 1).toUpperCase() || "B"}</div>
+            <div className="user-meta"><strong>{activeAccountName}</strong><small>Selected Bloxd account</small></div>
             <ChevronDown size={15} className="muted"/>
-          </div>
+          </button>
         </div>
       </aside>
       <main className="main-area">
@@ -65,7 +66,7 @@ export function Shell({
           <div className="topbar-right"><span className="status-dot"/><span>DESKTOP MODE</span><div className="topbar-divider"/><button className="icon-button" title="About NORA"><CircleHelp size={17}/></button></div>
         </header>
         <div className="page-content">{children}</div>
-        <footer className="footer"><span>NORA CLIENT <b>0.1.7</b></span><span>Independent Bloxd PvP client <i>•</i> Official game session</span></footer>
+        <footer className="footer"><span>NORA CLIENT <b>0.1.8</b></span><span>Independent Bloxd PvP client <i>•</i> Official game session</span></footer>
       </main>
     </div>
   );
