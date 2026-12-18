@@ -1,0 +1,49 @@
+.launcher-page{display:flex;flex-direction:column;gap:25px;max-width:1250px;margin:0 auto;padding-bottom:20px}
+.launcher-hero{position:relative;min-height:240px;overflow:hidden;border:1px solid #392c4d;border-radius:17px;background:radial-gradient(ellipse at 78% 48%,#4b2b69 0%,#241735 35%,#15101e 72%);padding:27px 31px 45px;box-shadow:0 18px 45px #0003}
+.launcher-hero-copy{position:relative;z-index:2;max-width:470px}
+.launcher-kicker,.launcher-section-kicker{display:flex;align-items:center;gap:8px;color:#b9a4d2;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.launcher-live-dot{width:7px;height:7px;border-radius:50%;background:#87d6a5;box-shadow:0 0 9px #87d6a5}
+.launcher-version{margin-left:5px;padding:4px 7px;border:1px solid #ffffff20;border-radius:5px;color:#a69ab4;font-size:8px}
+.launcher-hero h1{margin:17px 0 10px;color:#f7f2fb;font-size:clamp(35px,5vw,52px);line-height:.95;letter-spacing:-2.8px}
+.launcher-hero h1 span{color:#c69cff}
+.launcher-hero-copy>p{max-width:390px;margin:0;color:#b6a9c2;font-size:11px;line-height:1.7}
+.launcher-hero-actions{display:flex;align-items:center;gap:17px;margin-top:20px}
+.launcher-primary-action{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #d0aaff55;border-radius:8px;background:linear-gradient(110deg,#8f58c8,#6842a3);color:white;font-size:9px;font-weight:900;letter-spacing:.7px;box-shadow:0 7px 20px #0003;cursor:pointer}
+.launcher-trust{display:flex;align-items:center;gap:7px;color:#a89ab4;font-size:8px;font-weight:800;letter-spacing:.8px}
+.launcher-trust span{width:6px;height:6px;border-radius:50%;background:#85d5a2}
+.launcher-hero-visual{position:absolute;right:8%;top:50%;width:250px;height:210px;transform:translateY(-50%);display:grid;place-items:center}
+.launcher-ring{position:absolute;border:1px solid #cda8ff35;border-radius:50%;transform:rotate(-22deg)}
+.ring-one{width:205px;height:130px}.ring-two{width:255px;height:170px;transform:rotate(35deg)}
+.launcher-cube{position:absolute;width:94px;height:94px;border:1px solid #d9b8ff88;border-radius:16px;transform:rotate(32deg) skew(-5deg,-5deg);box-shadow:inset 0 0 35px #caa2ff33,0 15px 45px #0005}
+.cube-back{background:linear-gradient(140deg,#9c6bd1aa,#39214eaa);margin:0 40px 45px 0}
+.cube-front{width:70px;height:70px;background:linear-gradient(140deg,#c6a1f2aa,#65438aaa);margin:55px 0 0 65px}
+.launcher-visual-label{position:relative;z-index:2;text-align:center;color:#f5eaff;font-size:13px;font-weight:900;letter-spacing:3px;text-shadow:0 3px 12px #000}
+.launcher-visual-label b{font-size:20px;color:#d2b2ff}
+.launcher-visual-chip{position:absolute;bottom:6px;right:-8px;padding:7px 9px;border:1px solid #d5b6ff44;border-radius:5px;background:#1b1428;color:#d9c3f2;font-size:7px;font-weight:900;letter-spacing:1px}
+.launcher-hero-bottom{position:absolute;left:31px;right:31px;bottom:14px;display:flex;justify-content:space-between;color:#81738e;font-size:7px;font-weight:800;letter-spacing:1.2px}
+.launcher-hero-bottom span:last-child{display:flex;align-items:center;gap:6px}
+.launcher-modes-section{display:flex;flex-direction:column;gap:13px}
+.launcher-section-head{display:flex;align-items:end;justify-content:space-between}
+.launcher-section-head h2,.launcher-tools-row h2{margin:5px 0 0;color:#f0eaf5;font-size:20px;letter-spacing:-.7px}
+.launcher-mode-count{padding:6px 9px;border:1px solid #332a3c;border-radius:6px;color:#93889e;font-size:8px;font-weight:800;letter-spacing:1px}
+.launcher-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.launcher-mode-card{min-width:0;overflow:hidden;text-align:left;padding:0;border:1px solid #30283b;border-radius:11px;background:#17131e;color:inherit;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.launcher-mode-card:hover{transform:translateY(-3px);border-color:#78599b;background:#1e1728}
+.launcher-mode-art{position:relative;height:88px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#2e1f40,#181320);color:#d8b8ff}
+.launcher-art-glow{position:absolute;width:110px;height:70px;border-radius:50%;background:#a76ae855;filter:blur(28px)}
+.launcher-mode-art svg{position:relative;z-index:1;filter:drop-shadow(0 4px 9px #0007)}
+.launcher-art-number{position:absolute;right:10px;bottom:7px;color:#ffffff44;font-size:9px;font-weight:900}
+.mode-lucky .launcher-mode-art{background:linear-gradient(135deg,#46351c,#1c1712);color:#f6d88e}.mode-skywars .launcher-mode-art{background:linear-gradient(135deg,#1b3650,#151923);color:#8cc9ff}.mode-survival .launcher-mode-art{background:linear-gradient(135deg,#234133,#141e19);color:#9ce1ad}.mode-oneblock .launcher-mode-art{background:linear-gradient(135deg,#3a2d51,#1c1724);color:#c9a6ff}.mode-skyblock .launcher-mode-art{background:linear-gradient(135deg,#1f4442,#15201f);color:#9de0d4}.mode-creative .launcher-mode-art{background:linear-gradient(135deg,#4b2945,#211724);color:#f0aee0}.mode-smp .launcher-mode-art{background:linear-gradient(135deg,#3b3424,#1e1a15);color:#e8d29c}
+.launcher-mode-info{padding:11px 12px 12px}
+.launcher-mode-tag{color:#a78bbf;font-size:7px;font-weight:900;letter-spacing:1px}
+.launcher-mode-info h3{margin:6px 0 4px;color:#f2edf6;font-size:13px}
+.launcher-mode-info p{min-height:27px;margin:0;color:#948a9d;font-size:9px;line-height:1.5}
+.launcher-mode-play{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding-top:9px;border-top:1px solid #ffffff0c;color:#c4a5e5;font-size:7px;font-weight:900;letter-spacing:.9px}
+.launcher-tools-row{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:9px;align-items:center}
+.launcher-tools-row h2{font-size:15px}
+.launcher-tools-row>button{display:flex;align-items:center;gap:9px;min-width:0;padding:11px;border:1px solid #30283b;border-radius:9px;background:#17131e;color:#bda0df;text-align:left;cursor:pointer}
+.launcher-tools-row>button>span{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.launcher-tools-row>button b{color:#e6ddec;font-size:9px}.launcher-tools-row>button small{color:#8e8398;font-size:8px}.launcher-tools-row>button>svg:last-child{color:#7e728c}
+.launcher-disclaimer{margin:0;color:#766d80;font-size:8px;line-height:1.6}
+@media(max-width:1050px){.launcher-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.launcher-tools-row{grid-template-columns:repeat(3,1fr)}.launcher-tools-row>div{grid-column:1/-1}}
+@media(max-width:650px){.launcher-hero{padding:23px 20px 45px}.launcher-hero-visual{right:-65px;opacity:.45}.launcher-hero-copy{max-width:100%}.launcher-trust{display:none}.launcher-hero-bottom{left:20px;right:20px}.launcher-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.launcher-tools-row{grid-template-columns:1fr}.launcher-tools-row>div{grid-column:auto}}
