@@ -2,7 +2,7 @@
 
 This roadmap is the source of truth for planned work. GitHub Issues track individual tasks; pull requests record implementation and review; GitHub Actions reports automated checks.
 
-## Current milestone: 0.2.0 — NORA identity and launcher
+## Previous milestone: 0.2.0 — NORA identity and launcher
 
 - [x] Establish Tauri 2 + React + TypeScript application shell
 - [x] Create initial navigation and settings persistence
@@ -17,13 +17,17 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Manually verify layout and native session behavior on Linux/WebKitGTK
 - [ ] Manually verify layout and native session behavior on Windows/WebView2
 
-## Next milestones
+## Current milestone: 0.3.0 — NORA Core and Module System
+- [x] Define a typed module manifest and lifecycle for NORA-owned local features
+- [x] Build a persistent module registry using the existing local Tauri Store
+- [x] Add a searchable Module Center with category filters
+- [x] Add persistent enable/disable controls and per-module settings
+- [x] Connect module state to navigation and guard disabled tools
+- [x] Wire settings into Crosshair Studio, HUD Studio, Cosmetics Preview and Local Profiles
+- [ ] Run frontend build and Rust/Tauri compile checks for this milestone
+- [ ] Manually verify module persistence and navigation in the native desktop app
 
-### 0.3 — NORA module foundation
-- [ ] Define a typed module manifest and lifecycle
-- [ ] Build a persistent module registry for NORA-owned local features
-- [ ] Add module categories, enable/disable controls and per-module settings
-- [ ] Ship the first polished local modules without injecting into Bloxd
+## Next milestones
 
 ### 0.4 — Profiles and persistence
 - [x] Persist profiles instead of using hard-coded examples
