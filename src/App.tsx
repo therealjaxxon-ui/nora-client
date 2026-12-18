@@ -9,13 +9,9 @@ import { HUDStudio } from "./pages/HUDStudio";
 import { Cosmetics } from "./pages/Cosmetics";
 import { Profiles } from "./pages/Profiles";
 import { Accounts } from "./pages/Accounts";
-import {
-  createBloxdAccount,
-  readBloxdAccounts,
-  writeBloxdAccounts,
-  type BloxdAccount,
-  type BloxdAccountData
-} from "./lib/bloxdAccounts";
+import { Modules } from "./pages/Modules";
+import { createBloxdAccount, readBloxdAccounts, writeBloxdAccounts, type BloxdAccount, type BloxdAccountData } from "./lib/bloxdAccounts";
+import { defaultModuleState, readModuleState, writeModuleState, type ModuleId, type ModuleState } from "./lib/moduleRegistry";
 import { defaultPreferences, type Page, type Preferences } from "./types";
 import { readPreferences, writePreferences } from "./lib/storage";
 
@@ -26,45 +22,42 @@ const fallbackAccount: BloxdAccount = {
   lastUsedAt: new Date().toISOString()
 };
 
+const pageModules: Partial<Record<Page, ModuleId>> = {
+  crosshair: "crosshair-studio",
+  hud: "hud-studio",
+  cosmetics: "cosmetics-preview",
+  profiles: "local-profiles"
+};
+
 export default function App() {
   const [page, setPage] = useState<Page>("launcher");
-  const [selectedGame, setSelectedGame] = useState<{ mode: GameMode; route: string }>({
-    mode: "bedwars",
-    route: "/game/bedwars"
-  });
+  const [selectedGame, setSelectedGame] = useState<{ mode: GameMode; route: string }>({ mode: "bedwars", route: "/game/bedwars" });
   const [preferences, setPreferences] = useState<Preferences>(defaultPreferences);
   const [loaded, setLoaded] = useState(false);
   const [accountsLoaded, setAccountsLoaded] = useState(false);
-  const [accountData, setAccountData] = useState<BloxdAccountData>({
-    accounts: [fallbackAccount],
-    activeAccountId: fallbackAccount.id
-  });
+  const [modulesLoaded, setModulesLoaded] = useState(false);
+  const [moduleState, setModuleState] = useState<ModuleState>(defaultModuleState);
+  const [accountData, setAccountData] = useState<BloxdAccountData>({ accounts: [fallbackAccount], activeAccountId: fallbackAccount.id });
 
   useEffect(() => {
-    readPreferences().then(value => {
-      setPreferences(value);
-      setLoaded(true);
-    });
-    readBloxdAccounts().then(value => {
-      setAccountData(value);
-      setAccountsLoaded(true);
-    }).catch(error => {
+    readPreferences().then(value => { setPreferences(value); setLoaded(true); });
+    readBloxdAccounts().then(value => { setAccountData(value); setAccountsLoaded(true); }).catch(error => {
       console.warn("NORA account manager is using its default session.", error);
       setAccountsLoaded(true);
     });
+    readModuleState().then(value => { setModuleState(value); setModulesLoaded(true); }).catch(error => {
+      console.warn("NORA module manager is using default module settings.", error);
+      setModulesLoaded(true);
+    });
   }, []);
 
+  useEffect(() => { if (loaded) writePreferences(preferences); }, [preferences, loaded]);
   useEffect(() => {
-    if (loaded) writePreferences(preferences);
-  }, [preferences, loaded]);
-
-  useEffect(() => {
-    if (accountsLoaded) {
-      writeBloxdAccounts(accountData).catch(error => {
-        console.warn("Could not save Bloxd account labels.", error);
-      });
-    }
+    if (accountsLoaded) writeBloxdAccounts(accountData).catch(error => console.warn("Could not save Bloxd account labels.", error));
   }, [accountData, accountsLoaded]);
+  useEffect(() => {
+    if (modulesLoaded) writeModuleState(moduleState).catch(error => console.warn("Could not save NORA module settings.", error));
+  }, [moduleState, modulesLoaded]);
 
   useEffect(() => {
     document.documentElement.dataset.accent = preferences.accent;
@@ -72,50 +65,41 @@ export default function App() {
     document.documentElement.dataset.motion = String(preferences.animations);
   }, [preferences]);
 
-  const activeAccount = accountData.accounts.find(account => account.id === accountData.activeAccountId)
-    ?? accountData.accounts[0]
-    ?? fallbackAccount;
+  useEffect(() => {
+    if (!modulesLoaded) return;
+    const moduleId = pageModules[page];
+    if (moduleId && !moduleState[moduleId].enabled) setPage("modules");
+  }, [page, moduleState, modulesLoaded]);
 
-  const launchGame = (mode: GameMode, route: string) => {
-    setSelectedGame({ mode, route });
-    setPage("bloxd");
-  };
-
+  const activeAccount = accountData.accounts.find(account => account.id === accountData.activeAccountId) ?? accountData.accounts[0] ?? fallbackAccount;
+  const launchGame = (mode: GameMode, route: string) => { setSelectedGame({ mode, route }); setPage("bloxd"); };
   const addAccount = (name: string) => {
     const account = createBloxdAccount(name);
-    setAccountData(current => ({
-      accounts: [...current.accounts, account],
-      activeAccountId: account.id
-    }));
+    setAccountData(current => ({ accounts: [...current.accounts, account], activeAccountId: account.id }));
   };
-
-  const renameAccount = (id: string, name: string) => {
-    setAccountData(current => ({
-      ...current,
-      accounts: current.accounts.map(account => account.id === id ? { ...account, name } : account)
-    }));
-  };
-
+  const renameAccount = (id: string, name: string) => setAccountData(current => ({
+    ...current,
+    accounts: current.accounts.map(account => account.id === id ? { ...account, name } : account)
+  }));
   const launchAccount = (account: BloxdAccount) => {
     setAccountData(current => ({
       ...current,
       activeAccountId: account.id,
-      accounts: current.accounts.map(item => item.id === account.id
-        ? { ...item, lastUsedAt: new Date().toISOString() }
-        : item)
+      accounts: current.accounts.map(item => item.id === account.id ? { ...item, lastUsedAt: new Date().toISOString() } : item)
     }));
     setPage("bloxd");
   };
 
-  return <Shell page={page} setPage={setPage} activeAccountName={activeAccount.name}>
+  return <Shell page={page} setPage={setPage} activeAccountName={activeAccount.name} moduleState={moduleState}>
     {page === "launcher" && <GameLauncher onLaunch={launchGame} onTool={setPage} accountName={activeAccount.name}/>}
     {page === "bloxd" && <BloxdGame key={`${selectedGame.route}:${activeAccount.id}`} path={selectedGame.route} mode={selectedGame.mode} accountId={activeAccount.id} accountName={activeAccount.name} onBack={() => setPage("launcher")}/>}
     {page === "accounts" && <Accounts accounts={accountData.accounts} activeAccountId={accountData.activeAccountId} onAdd={addAccount} onRename={renameAccount} onLaunch={launchAccount}/>}
+    {page === "modules" && <Modules state={moduleState} onChange={setModuleState}/>}
     {page === "overview" && <Overview onNavigate={setPage}/>}
-    {page === "crosshair" && <CrosshairStudio/>}
-    {page === "hud" && <HUDStudio/>}
-    {page === "cosmetics" && <Cosmetics/>}
-    {page === "profiles" && <Profiles preferences={preferences} updatePreferences={setPreferences}/>}
+    {page === "crosshair" && moduleState["crosshair-studio"].enabled && <CrosshairStudio showGrid={moduleState["crosshair-studio"].settings.showGrid}/>}
+    {page === "hud" && moduleState["hud-studio"].enabled && <HUDStudio snapToGrid={moduleState["hud-studio"].settings.snapToGrid}/>}
+    {page === "cosmetics" && moduleState["cosmetics-preview"].enabled && <Cosmetics previewGlow={moduleState["cosmetics-preview"].settings.previewGlow}/>}
+    {page === "profiles" && moduleState["local-profiles"].enabled && <Profiles preferences={preferences} updatePreferences={setPreferences} confirmDelete={moduleState["local-profiles"].settings.confirmDelete}/>}
     {page === "settings" && <Settings preferences={preferences} update={setPreferences}/>}
   </Shell>;
 }
