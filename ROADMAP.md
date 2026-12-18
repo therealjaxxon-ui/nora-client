@@ -53,8 +53,9 @@ This roadmap is the source of truth for planned work. GitHub Issues track indivi
 - [ ] Add a safe account-removal flow that also deletes the corresponding browser profile data
 
 ### 0.7 — PvP client experience
-- [ ] Implement a NORA-owned local quick menu with safe keyboard shortcuts
-- [ ] Add configurable keybinds and Escape-to-close behavior
+- [x] Implement a searchable NORA-owned local quick menu
+- [x] Add configurable Right Shift / F8 / F9 shortcuts and Escape-to-close behavior
+- [ ] Validate shortcut behavior in the native desktop app; the embedded Bloxd webview remains a separate surface
 - [ ] Make the PvP / Bedwars setup the primary local profile preset
 - [ ] Research an existing texture pack; verify source, licence and compatibility before recommending or packaging it
 - [ ] Design an approved game integration proposal for Bloxd
@@ -74,6 +75,6 @@ NORA remains an independent desktop client. Do not add game injection, memory ed
 
 NORA is being developed as a PvP / Bedwars-focused client with its own launcher, visual identity and local tools. Lunar/Feather are references for product polish and navigation density, not assets or code to copy.
 
-The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The Right Shift menu and any game-side integration remain separate work and must respect the authorization boundary.
+The custom game library and direct game-mode routes are implemented in [PR #10](https://github.com/therealjaxxon-ui/nora-client/pull/10). Multi-account session management is developed in [PR #11](https://github.com/therealjaxxon-ui/nora-client/pull/11). The NORA quick menu is implemented in [PR #14](https://github.com/therealjaxxon-ui/nora-client/pull/14) as a desktop-window navigation surface. It is not an in-game overlay. Any game-side integration remains separate work and must respect the authorization boundary.
 
 The mod menu will manage NORA-local features only until Bloxd approves a supported in-game integration method. Texture-pack support will not overwrite Bloxd files or bypass the game's normal controls.
