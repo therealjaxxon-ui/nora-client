@@ -44,7 +44,7 @@ export function Shell({ page, setPage, children, activeAccountName, moduleState,
       <button className="nora20-brand" onClick={() => setPage("launcher")} aria-label="NORA home">
         <span className="nora20-brand-mark"><span>N</span><i/></span>
         <span className="nora20-brand-copy"><strong>NORA</strong><small>COMPETITIVE CLIENT</small></span>
-        <span className="nora20-brand-version">03</span>
+        <span className="nora20-brand-version">04</span>
       </button>
       <div className="nora20-sidebar-caption">WORKSPACE</div>
       <nav className="nora20-nav">{playItems.map(item => {
@@ -74,10 +74,10 @@ export function Shell({ page, setPage, children, activeAccountName, moduleState,
     </aside>
     <main className="main-area nora20-main">
       <header className="nora20-topbar"><div className="nora20-breadcrumb"><span className="nora20-breadcrumb-root">NORA</span><span className="nora20-breadcrumb-slash">/</span><strong>{pageLabels[page] ?? "Workspace"}</strong></div>
-        <div className="nora20-topbar-meta"><span className="nora20-topbar-mark"><Zap size={12} fill="currentColor"/></span><span>BUILT FOR THE NEXT MATCH</span><span className="nora20-topbar-divider"/><span className="nora20-build-label">0.3.0</span></div>
+        <div className="nora20-topbar-meta"><span className="nora20-topbar-mark"><Zap size={12} fill="currentColor"/></span><span>BUILT FOR THE NEXT MATCH</span><span className="nora20-topbar-divider"/><span className="nora20-build-label">0.4.0</span></div>
       </header>
       <div className="page-content nora20-page-content">{children}</div>
-      <footer className="footer nora20-footer"><span><b>NORA CLIENT</b> <i>0.3.0</i></span><span>Independent PvP desktop client <i>·</i> Official Bloxd session</span></footer>
+      <footer className="footer nora20-footer"><span><b>NORA CLIENT</b> <i>0.4.0</i></span><span>Independent PvP desktop client <i>·</i> Official Bloxd session</span></footer>
     </main>
     <QuickMenu open={quickMenuOpen} onClose={closeQuickMenu} onNavigate={setPage} moduleState={moduleState} shortcut={quickMenuShortcut}/>
   </div>;
