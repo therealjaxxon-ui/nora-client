@@ -62,8 +62,8 @@ export function HUDStudio({ snapToGrid = true }: { snapToGrid?: boolean }) {
   const updateFromPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!draggingId.current || !canvasRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
-    const x = clamp(((event.clientX - rect.left) / rect.width) * 100);
-    const y = clamp(((event.clientY - rect.top) / rect.height) * 100);
+    const x = position(((event.clientX - rect.left) / rect.width) * 100);
+    const y = position(((event.clientY - rect.top) / rect.height) * 100);
     const id = draggingId.current;
     setItems(old => old.map(item => item.id === id ? { ...item, x, y } : item));
   };
