@@ -344,3 +344,108 @@ These are design recommendations, not claims about Bloxd's internal implementati
 - Bloxd.io official docs — Client Options: https://bloxd.io/docs/client-options
 
 The live inspection is the primary evidence for this snapshot. Community wiki pages are secondary references and may lag behind the current UI.
+
+
+---
+
+## 8. Second live audit — remaining Settings and menu structure
+
+**Audit date:** 2026-12-18. Read-only. No settings changed, no packs selected, no sign-in or purchase flow entered.
+
+### Everything Menu correction / expanded navigation
+
+The later inspection exposed a fuller menu structure than the initial tab-bar observation. The Everything Menu includes these actions:
+
+- Store (NEW)
+- Settings
+- Login
+- Achievements
+- Block Pass
+- Profile
+- Customize (N shortcut)
+- Close (X)
+- Character preview
+- HyperRank promotion (purchase gate; not opened)
+
+Sidebar items additionally observed: Notifications, Get SuperGems, Profile preview, Menu, Play With Friends, Friends (VIEW / Add Friend / Copy my friend link), Get Hyper, Store, Christmas Season Pass strip (2× XP and progress indicator), and Gifting Competition strip.
+
+This supersedes the earlier simplified tab-only description where the later inspection showed a button-based menu.
+
+### Settings → Notifications
+
+- Friend Requests — three-way segmented control: All / Quiet / Off.
+- Show When Friends Come Online — checkbox.
+- Push Notifications section: message says no devices receive push notifications yet; button "Turn on for this device".
+
+### Settings → Texture Pack
+
+Scrollable grid of image cards with pack name and author:
+- Default 2 — selected in inspected session.
+- Default.
+- Bare blox bones — a_i_x32.
+- JamBloxds — januaryboy.
+- H4des — zero.red.eyes.
+- Simple Better — L16_F51620.
+- Tiny Bits — L16_F51620.
+- January 16x16 — januaryboy.
+- Custom.
+
+No pack was selected or downloaded during the audit. This is evidence that Bloxd exposes a built-in texture-pack picker, not proof that an arbitrary external pack is compatible with NORA.
+
+### Settings → Shader Pack
+
+- Intro: shader packs change the appearance of worlds in supported games.
+- Presets: Classic (selected, "Original look"), Low (disabled), High (disabled), Ultra (disabled), Custom ("Browse shader packs").
+- Warning: shader packs need WebGPU, which was disabled by the browser until restart.
+- "Browse Shader Packs" button → `/shader-packs`.
+- Drop zone accepts a shader pack folder or .zip; "Choose Folder" and "Choose .zip" appeared disabled in the inspected browser.
+- Help links: Bloxdhub shaders and `/docs/shaders`.
+
+### Settings → Update Log
+
+Long scrollable feed of update cards. Each card includes date, title, authors, description, optional call-to-action, and thumbnail. Newest observed examples include 12/16/2026 SuperGem Gift Cards and Infection: new Mall map; older entries extend back to 8/14/2024. Some cards embed YouTube players; the browser displayed a sign-in/bot-confirmation overlay on those embeds.
+
+### Settings → Info
+
+Secondary navigation:
+1. Partners And Credits (opened)
+2. Bloxd Rules
+3. Bloxd Privacy Policy
+4. Terms of Service
+5. Security Exploit Bounties
+6. Crazy Games
+
+Partners And Credits includes partner sites, YouTube videos, and credits for music, skybox, map/home-screen builds, character model, textures, pet paintings, sounds, translations, fonts, treasure chests, touch-scroll icon, and GeoLite2 data. The other five Info subpages were not opened.
+
+### Settings → Unblocked Domains
+
+Text: "You can also play bloxd on the following websites:" with six link buttons:
+- classcraft.site
+- collabspace.space
+- creativebuilding.site
+- creativebuilding.space
+- unbloxd.com
+- unbloxd.site
+
+No external domain was opened.
+
+### Feedback & bugs
+
+Listed as the 13th Settings category, but its content could not be opened; repeated click attempts did not change the panel. Marked incomplete.
+
+### Screens still not opened
+
+- Everything Menu: Player, Social, Christmas, Store (purchase-gated), Block Pass.
+- Sidebar: Notifications, Search, Hyper/store, Block Pass, Gifting.
+- Customize / Player profile details.
+- Feedback & bugs content.
+- Info subpages other than Partners And Credits.
+- Internal navigation within representative game modes.
+
+### Confirmed navigation transitions
+
+- Sidebar gear/Menu → Everything Menu.
+- Everything Menu Settings → tabbed Settings view with 13 categories.
+- Settings category selection swaps the content pane.
+- Info category has a second horizontal/secondary navigation layer; selecting a secondary button swaps its content pane.
+- Close/X exits the Everything Menu.
