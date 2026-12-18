@@ -49,3 +49,18 @@ NORA remains an independent desktop companion. Do not add game injection, memory
 - **In progress:** active branch or open pull request
 - **Needs testing:** implementation exists but checks/review are incomplete
 - **Done:** merged and required checks pass
+
+
+## Product direction update — PvP / Bedwars
+
+The product direction is now a PvP / Bedwars-focused Bloxd companion with a polished client identity inspired by the clarity and density of Lunar/Feather-style clients. This is a visual and product-direction reference, not a plan to copy their branding or implement unauthorized game modifications.
+
+Tracked in [Issue #9](https://github.com/therealjaxxon-ui/nora-client/issues/9):
+
+- [ ] Design and implement a NORA-owned Right Shift mod menu overlay
+- [ ] Establish PvP / Bedwars as the primary dashboard and feature priority
+- [ ] Rework Settings around real NORA features and PvP-oriented preferences
+- [ ] Research an existing texture pack; verify source, licence and Bloxd compatibility before recommending or packaging it
+- [ ] Complete the remaining Bloxd UI navigation audit
+
+The mod menu will manage NORA-local features only. Texture-pack support will not overwrite Bloxd files or bypass the game's normal controls.
